@@ -3,36 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A browser prototype exploring how typing rhythm can help distinguish users who enter the same text.">
+<meta name="description" content="KeyPrint learns how you type your password and turns away anyone else who types the same one. Keystroke dynamics in one HTML file.">
+<meta name="theme-color" content="#f2eee4">
 <title>KeyPrint · Gokul D</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../home.css">
+<script src="../home.js" defer></script>
 </head>
-<body>
+<body class="sheet">
 <a class="skip" href="#content">Skip to content</a>
-<header class="top">
-  <div class="wrap nav">
-    <a class="brand" href="../" aria-label="Gokul D, home">Gokul D</a>
-    <a class="nav-link" href="../#projects"><span aria-hidden="true">←</span> All projects</a>
-  </div>
+
+<div class="cursor is-off" aria-hidden="true">
+  <span class="hair hair-x"></span><span class="hair hair-y"></span>
+  <span class="ring"><span class="ring-label"></span></span>
+  <span class="dot"></span>
+</div>
+<figure class="preview" aria-hidden="true"><img alt="" src="../assets/keyprint.jpg"></figure>
+
+<svg class="curve" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true">
+  <path class="curve-axis" d="M30 0V1000"/>
+  <path class="curve-line" d="M30 0 C 55 60, 55 140, 30 200 S 5 340, 30 400 S 55 540, 30 600 S 5 740, 30 800 S 55 940, 30 1000"/>
+</svg>
+<p class="curve-label mono" aria-hidden="true">f(scroll) = <span class="js-p">0.00</span></p>
+
+<header class="bar">
+  <a class="mark mono" href="../" data-cursor="home">gokul.d</a>
+  <p class="readout mono" aria-hidden="true">x <span class="js-x">0000</span> &nbsp;y <span class="js-y">0000</span></p>
+  <nav aria-label="Project">
+    <a href="../#projects" data-cursor="§1">← All work</a>
+    <a href="../open-simulation-bench/" data-cursor="03">Next: Open Simulation Bench</a>
+  </nav>
 </header>
-<main id="content" class="wrap detail" tabindex="-1">
-<div class="project-intro">
-  <p class="tag">Keystroke dynamics study</p>
-  <h1>KeyPrint</h1>
-  <p class="lede">A browser prototype exploring how typing rhythm can help distinguish users who enter the same text.</p>
-</div>
-<figure>
-  <a class="shot-keyprint" href="../assets/keyprint.jpg" aria-label="Open full-size screenshot of KeyPrint"><img src="../assets/keyprint.jpg" alt="KeyPrint prototype interface introducing its keystroke dynamics walkthrough." width="1440" height="950"></a>
-  <figcaption><p>KeyPrint walkthrough screen from the original browser prototype.</p><a href="../assets/keyprint.jpg">Full-size image</a></figcaption>
-</figure>
-<div class="notes">
-  <section><h2>Capture typing rhythm</h2><p>The original prototype measures how long keys are held and the timing between key presses. Repeated examples create a baseline for comparison.</p></section>
-  <section><h2>See the result</h2><p>The walkthrough explains enrollment and verification, then shows how the prototype summarizes its result. It was built as an exploration of keystroke dynamics.</p></section>
-</div>
+
+<main id="content" tabindex="-1">
+  <section class="p-hero" aria-labelledby="p-title">
+    <p class="banner mono">==== gokul.d ==== project 02</p>
+    <h1 id="p-title" class="name p-title" aria-label="KeyPrint"><span class="name-row" data-morph>KeyPrint</span></h1>
+    <p class="p-line" data-reveal>Someone can learn your password. Not your rhythm.</p>
+    <dl class="spec mono" data-reveal><div><dt>method</dt><dd>keystroke dynamics</dd></div><div><dt>decides by</dt><dd>2 of 3 detectors</dd></div><div><dt>stores</dt><dd>salted PBKDF2-SHA-256, in your browser</dd></div><div><dt>source</dt><dd><a href="https://github.com/iamgokuld/keyprint" data-cursor="source">github ↗</a></dd></div></dl>
+  </section>
+
+  <figure class="p-fig" data-reveal>
+    <a href="../assets/keyprint.jpg" data-cursor="full size"><img src="../assets/keyprint.jpg" alt="KeyPrint walkthrough screen explaining what it measures while you type." width="1440" height="950"></a>
+    <figcaption class="mono"><span>fig. 1</span>The walkthrough, before enrolment.</figcaption>
+  </figure>
+
+  <section aria-labelledby="does-title">
+    <header class="sec-head" data-reveal><p class="sec-no mono">§1</p><h2 id="does-title">What you can do</h2></header>
+    <ol class="does"><li data-reveal><span class="mono">01</span><h3>Set a password</h3><p>At least 8 characters, a capital, a number and a symbol. The rules tick off as you type.</p></li><li data-reveal><span class="mono">02</span><h3>Enrol</h3><p>Type it ten times. Wrong passwords don&#x27;t count. KeyPrint learns your hold and flight times.</p></li><li data-reveal><span class="mono">03</span><h3>Verify</h3><p>Type it once more and three detectors vote. Hand the keyboard to a friend and watch it say no.</p></li><li data-reveal><span class="mono">04</span><h3>Fall back</h3><p>“Is it really you?” opens your own security question, then lets you retrain.</p></li><li data-reveal><span class="mono">05</span><h3>Phone mode</h3><p>An on-screen keyboard records where your thumb lands, not just when.</p></li><li data-reveal><span class="mono">06</span><h3>Read the maths</h3><p>The Detectors tab works each detector through with real numbers from the real code.</p></li></ol>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <header class="sec-head" data-reveal><p class="sec-no mono">§2</p><h2 id="how-title">How it decides</h2></header>
+    <p class="how-note" data-reveal>Each detector scores the new attempt against your ten enrolment tries. Two passes out of three let you in.</p>
+    <ol class="how"><li data-reveal><span class="mono">i.</span><p>Scaled Manhattan: compares the timing gaps, scaled to the spread you usually show.</p></li><li data-reveal><span class="mono">ii.</span><p>Mahalanobis: how far the attempt sits from your usual pattern, given how the timings move together.</p></li><li data-reveal><span class="mono">iii.</span><p>Nearest neighbour: does this attempt look like one of your own past tries?</p></li></ol>
+  </section>
+
+  <section class="next" aria-label="Next project">
+    <p class="sec-no mono" data-reveal>next →</p>
+    <a class="next-link" href="../open-simulation-bench/" data-cursor="open" data-reveal><span class="mono">03</span>Open Simulation Bench</a>
+  </section>
 </main>
-<footer class="wrap foot">
-  <span>© Gokul D</span>
-  <a href="https://github.com/iamgokuld">GitHub profile <span aria-hidden="true">↗</span></a>
+
+<footer class="foot mono">
+  <span>Gokul. D</span>
+  <a href="https://github.com/iamgokuld" data-cursor="github">github ↗</a>
+  <a href="#content" data-cursor="top">back to y = 0 ↑</a>
 </footer>
 </body>
 </html>

@@ -31,6 +31,7 @@ $$("[data-morph]").forEach((row) => {
     if (node.nodeType !== 3) continue;
     const frag = document.createDocumentFragment();
     for (const c of node.textContent) {
+      if (c === " ") { frag.append(" "); continue; }   // a whitespace-only inline-block collapses to zero width
       const s = document.createElement("span");
       s.className = "ch";
       s.setAttribute("aria-hidden", "true");
@@ -98,7 +99,7 @@ $$(".magnet").forEach((m) => {
 
 /* ---------- scroll: margin curve, progress, ticker speed ---------- */
 const curve = $(".curve-line");
-curve.setAttribute("pathLength", "1");
+curve?.setAttribute("pathLength", "1");
 const outP = $(".js-p");
 const ticker = $(".ticker-track");
 let lastY = scrollY, velocity = 0;
@@ -146,13 +147,13 @@ function frame() {
   // scroll progress
   const max = document.documentElement.scrollHeight - innerHeight;
   const p = max > 0 ? Math.min(1, scrollY / max) : 0;
-  if (moving) curve.style.strokeDashoffset = String(1 - p);
-  outP.textContent = p.toFixed(2);
+  if (moving && curve) curve.style.strokeDashoffset = String(1 - p);
+  if (outP) outP.textContent = p.toFixed(2);
 
   // ticker runs faster (and backwards) with scroll velocity
   velocity += ((scrollY - lastY) - velocity) * 0.1;
   lastY = scrollY;
-  const anim = ticker.getAnimations ? ticker.getAnimations()[0] : null;
+  const anim = ticker && ticker.getAnimations ? ticker.getAnimations()[0] : null;
   if (anim && moving) anim.playbackRate = Math.max(-6, Math.min(6, 1 + velocity * 0.15)) || 1;
 
   requestAnimationFrame(frame);
@@ -167,6 +168,7 @@ requestAnimationFrame(frame);
 
 /* ---------- §2 rhythm scope: hold (up) and flight (down), local only ---------- */
 const input = $("#rhythm-input");
+if (input) {
 const plot = $(".scope-plot");
 const outHold = $(".js-hold"), outFlight = $(".js-flight"), outKeys = $(".js-keys");
 const down = new Map();          // key code -> keydown time
@@ -229,3 +231,4 @@ input.addEventListener("input", (e) => {
   outFlight.textContent = mf == null ? "— ms" : `${mf} ms`;
   outKeys.textContent = String(holds.length);
 });
+}
