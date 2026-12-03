@@ -3,36 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A virtual lab that compares model predictions with simulated measurements under changing conditions.">
+<meta name="description" content="A virtual lab that sets model predictions against simulated instrument readings. Every run is seeded, so any result can be repeated.">
+<meta name="theme-color" content="#f2eee4">
 <title>Open Simulation Bench · Gokul D</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../home.css">
+<script src="../home.js" defer></script>
 </head>
-<body>
+<body class="sheet">
 <a class="skip" href="#content">Skip to content</a>
-<header class="top">
-  <div class="wrap nav">
-    <a class="brand" href="../" aria-label="Gokul D, home">Gokul D</a>
-    <a class="nav-link" href="../#projects"><span aria-hidden="true">←</span> All projects</a>
-  </div>
+
+<div class="cursor is-off" aria-hidden="true">
+  <span class="hair hair-x"></span><span class="hair hair-y"></span>
+  <span class="ring"><span class="ring-label"></span></span>
+  <span class="dot"></span>
+</div>
+<figure class="preview" aria-hidden="true"><img alt="" src="../assets/open-simulation-bench.jpg"></figure>
+
+<svg class="curve" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true">
+  <path class="curve-axis" d="M30 0V1000"/>
+  <path class="curve-line" d="M30 0 C 55 60, 55 140, 30 200 S 5 340, 30 400 S 55 540, 30 600 S 5 740, 30 800 S 55 940, 30 1000"/>
+</svg>
+<p class="curve-label mono" aria-hidden="true">f(scroll) = <span class="js-p">0.00</span></p>
+
+<header class="bar">
+  <a class="mark mono" href="../" data-cursor="home">gokul.d</a>
+  <p class="readout mono" aria-hidden="true">x <span class="js-x">0000</span> &nbsp;y <span class="js-y">0000</span></p>
+  <nav aria-label="Project">
+    <a href="../#projects" data-cursor="§1">← All work</a>
+    <a href="../dduc-campus-3d/" data-cursor="01">Next: DDUC Campus 3D</a>
+  </nav>
 </header>
-<main id="content" class="wrap detail" tabindex="-1">
-<div class="project-intro">
-  <p class="tag">Virtual lab</p>
-  <h1>Open Simulation Bench</h1>
-  <p class="lede">A virtual lab that compares model predictions with simulated measurements under changing conditions.</p>
-</div>
-<figure>
-  <a class="shot-bench" href="../assets/open-simulation-bench.jpg" aria-label="Open full-size screenshot of Open Simulation Bench"><img src="../assets/open-simulation-bench.jpg" alt="Virtual lab interface for a starch film experiment, showing experiment controls, a prototype view and result panels." width="1128" height="722"></a>
-  <figcaption><p>Virtual lab interface. The measurements shown are simulated.</p><a href="../assets/open-simulation-bench.jpg">Full-size image</a></figcaption>
-</figure>
-<div class="notes">
-  <section><h2>Start with an experiment</h2><p>The starch-film casting scenario follows a process from mixing through drying. A tea-cooling scenario shows the same approach in a different setting.</p></section>
-  <section><h2>Compare prediction and measurement</h2><p>Seeded runs make results reproducible. The readouts show how simulated measurement noise and changing conditions affect what the virtual instruments report.</p></section>
-</div>
+
+<main id="content" tabindex="-1">
+  <section class="p-hero" aria-labelledby="p-title">
+    <p class="banner mono">==== gokul.d ==== project 03</p>
+    <h1 id="p-title" class="name p-title" aria-label="Open Simulation Bench"><span class="name-row" data-morph>Open</span><span class="name-row" data-morph>Simulation Bench</span></h1>
+    <p class="p-line" data-reveal>A lab where every result can be run again.</p>
+    <dl class="spec mono" data-reveal><div><dt>format</dt><dd>one HTML file, no build step</dd></div><div><dt>default seed</dt><dd>116722</dd></div><div><dt>licence</dt><dd>MIT</dd></div><div><dt>source</dt><dd><a href="https://github.com/iamgokuld/open-simulation-bench" data-cursor="source">github ↗</a></dd></div></dl>
+  </section>
+
+  <figure class="p-fig" data-reveal>
+    <a href="../assets/open-simulation-bench.jpg" data-cursor="full size"><img src="../assets/open-simulation-bench.jpg" alt="The virtual starch-film experiment showing controls, instruments and a drying curve." width="1128" height="722"></a>
+    <figcaption class="mono"><span>fig. 1</span>Starch-film casting, mid-run. All numbers on the bench are simulated, not from a physical trial.</figcaption>
+  </figure>
+
+  <section aria-labelledby="does-title">
+    <header class="sec-head" data-reveal><p class="sec-no mono">§1</p><h2 id="does-title">What you can do</h2></header>
+    <ol class="does"><li data-reveal><span class="mono">01</span><h3>Pick an experiment</h3><p>Starch-film casting, a bioplastic made from starch, or a cup of tea cooling down.</p></li><li data-reveal><span class="mono">02</span><h3>Run it</h3><p>The instruments read with noise and losses, the way a real bench does.</p></li><li data-reveal><span class="mono">03</span><h3>Compare</h3><p>Put what the model predicts next to what the instruments say.</p></li><li data-reveal><span class="mono">04</span><h3>Repeat it</h3><p>Same seed, same result. Seed 116722 always gives the same film.</p></li><li data-reveal><span class="mono">05</span><h3>Add your own</h3><p>A new experiment is one more object in the EXPERIMENTS block.</p></li><li data-reveal><span class="mono">06</span><h3>See the prototype</h3><p>A 3D model of the starch film, with its Blender source in the repo.</p></li></ol>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <header class="sec-head" data-reveal><p class="sec-no mono">§2</p><h2 id="how-title">A run, in order</h2></header>
+    <p class="how-note" data-reveal>The starch-film run follows the steps you&#x27;d take at a real bench.</p>
+    <ol class="how"><li data-reveal><span class="mono">1</span><p>Weigh</p></li><li data-reveal><span class="mono">2</span><p>Heat</p></li><li data-reveal><span class="mono">3</span><p>Cast</p></li><li data-reveal><span class="mono">4</span><p>Dry</p></li><li data-reveal><span class="mono">5</span><p>Measure</p></li></ol>
+  </section>
+
+  <section class="next" aria-label="Next project">
+    <p class="sec-no mono" data-reveal>next →</p>
+    <a class="next-link" href="../dduc-campus-3d/" data-cursor="open" data-reveal><span class="mono">01</span>DDUC Campus 3D</a>
+  </section>
 </main>
-<footer class="wrap foot">
-  <span>© Gokul D</span>
-  <a href="https://github.com/iamgokuld">GitHub profile <span aria-hidden="true">↗</span></a>
+
+<footer class="foot mono">
+  <span>Gokul. D</span>
+  <a href="https://github.com/iamgokuld" data-cursor="github">github ↗</a>
+  <a href="#content" data-cursor="top">back to y = 0 ↑</a>
 </footer>
 </body>
 </html>

@@ -3,36 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A browser-based model of Deen Dayal Upadhyaya College in Dwarka, with the campus reimagined in an anime-inspired style.">
+<meta name="description" content="An anime-styled 3D model of Deen Dayal Upadhyaya College, Dwarka, that you can orbit, explode floor by floor and walk through in the browser.">
+<meta name="theme-color" content="#f2eee4">
 <title>DDUC Campus 3D · Gokul D</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../home.css">
+<script src="../home.js" defer></script>
 </head>
-<body>
+<body class="sheet">
 <a class="skip" href="#content">Skip to content</a>
-<header class="top">
-  <div class="wrap nav">
-    <a class="brand" href="../" aria-label="Gokul D, home">Gokul D</a>
-    <a class="nav-link" href="../#projects"><span aria-hidden="true">←</span> All projects</a>
-  </div>
+
+<div class="cursor is-off" aria-hidden="true">
+  <span class="hair hair-x"></span><span class="hair hair-y"></span>
+  <span class="ring"><span class="ring-label"></span></span>
+  <span class="dot"></span>
+</div>
+<figure class="preview" aria-hidden="true"><img alt="" src="../assets/dduc-campus-3d.jpg"></figure>
+
+<svg class="curve" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true">
+  <path class="curve-axis" d="M30 0V1000"/>
+  <path class="curve-line" d="M30 0 C 55 60, 55 140, 30 200 S 5 340, 30 400 S 55 540, 30 600 S 5 740, 30 800 S 55 940, 30 1000"/>
+</svg>
+<p class="curve-label mono" aria-hidden="true">f(scroll) = <span class="js-p">0.00</span></p>
+
+<header class="bar">
+  <a class="mark mono" href="../" data-cursor="home">gokul.d</a>
+  <p class="readout mono" aria-hidden="true">x <span class="js-x">0000</span> &nbsp;y <span class="js-y">0000</span></p>
+  <nav aria-label="Project">
+    <a href="../#projects" data-cursor="§1">← All work</a>
+    <a href="../keyprint/" data-cursor="02">Next: KeyPrint</a>
+  </nav>
 </header>
-<main id="content" class="wrap detail" tabindex="-1">
-<div class="project-intro">
-  <p class="tag">3D campus visualization</p>
-  <h1>DDUC Campus 3D</h1>
-  <p class="lede">A browser-based model of Deen Dayal Upadhyaya College in Dwarka, with the campus reimagined in an anime-inspired style.</p>
-</div>
-<figure>
-  <a class="shot-campus" href="../assets/dduc-campus-3d.jpg" aria-label="Open full-size screenshot of DDUC Campus 3D"><img src="../assets/dduc-campus-3d.jpg" alt="Aerial view of the stylized DDUC campus, with academic buildings, roads and green spaces." width="1440" height="950"></a>
-  <figcaption><p>Campus overview from the original project.</p><a href="../assets/dduc-campus-3d.jpg">Full-size image</a></figcaption>
-</figure>
-<div class="notes">
-  <section><h2>Find your bearings</h2><p>The aerial view puts the academic blocks, canteen, and paths into context. A street-level view shows the campus as it looks on foot.</p></section>
-  <section><h2>See inside the buildings</h2><p>An exploded-floor view separates building levels to reveal the spaces inside. A visitor can jump to individual landmarks in the original project.</p></section>
-</div>
+
+<main id="content" tabindex="-1">
+  <section class="p-hero" aria-labelledby="p-title">
+    <p class="banner mono">==== gokul.d ==== project 01</p>
+    <h1 id="p-title" class="name p-title" aria-label="DDUC Campus 3D"><span class="name-row" data-morph>DDUC</span><span class="name-row" data-morph>Campus 3D</span></h1>
+    <p class="p-line" data-reveal>My college, with the roofs off. Built for the person who is lost at 9 AM with a lecture in five minutes.</p>
+    <dl class="spec mono" data-reveal><div><dt>built with</dt><dd>Three.js r128</dd></div><div><dt>runs on</dt><dd>any browser, phone joystick</dd></div><div><dt>controls</dt><dd>W A S D, double-tap to fly</dd></div><div><dt>source</dt><dd><a href="https://github.com/iamgokuld/dduc-campus-3d" data-cursor="source">github ↗</a></dd></div></dl>
+  </section>
+
+  <figure class="p-fig" data-reveal>
+    <a href="../assets/dduc-campus-3d.jpg" data-cursor="full size"><img src="../assets/dduc-campus-3d.jpg" alt="Aerial view of the anime-styled DDUC campus with the academic block, hostels, trees and the loop road." width="1440" height="950"></a>
+    <figcaption class="mono"><span>fig. 1</span>Campus from above, the default orbit view.</figcaption>
+  </figure>
+
+  <section aria-labelledby="does-title">
+    <header class="sec-head" data-reveal><p class="sec-no mono">§1</p><h2 id="does-title">What you can do</h2></header>
+    <ol class="does"><li data-reveal><span class="mono">01</span><h3>Orbit</h3><p>Spin the whole campus around and zoom in from any side.</p></li><li data-reveal><span class="mono">02</span><h3>Explode floors</h3><p>Pull each building apart level by level to see what&#x27;s inside. Mostly classrooms.</p></li><li data-reveal><span class="mono">03</span><h3>Walk it</h3><p>Drop to a 360° street-level view and walk on W A S D, or use the joystick on a phone.</p></li><li data-reveal><span class="mono">04</span><h3>Fly to a building</h3><p>Double-tap any building and the camera flies you there.</p></li><li data-reveal><span class="mono">05</span><h3>Add students</h3><p>Put 0 to 40 walking students on the loop road from the Simulation menu.</p></li><li data-reveal><span class="mono">06</span><h3>Hostel garden</h3><p>One button takes you to the boys hostel&#x27;s sitting place, orange benches and all.</p></li></ol>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <header class="sec-head" data-reveal><p class="sec-no mono">§2</p><h2 id="how-title">The pieces</h2></header>
+    <p class="how-note" data-reveal>The campus is split into numbered pieces, so each one can be found, labelled and exploded on its own.</p>
+    <ol class="how"><li data-reveal><span class="mono">3</span><p>Main academic block</p></li><li data-reveal><span class="mono">4</span><p>Canteen</p></li><li data-reveal><span class="mono">5</span><p>Boys hostel</p></li><li data-reveal><span class="mono">6</span><p>Girls hostel</p></li><li data-reveal><span class="mono">7</span><p>Guard house and ground, with the loop road and trees</p></li></ol>
+  </section>
+
+  <section class="next" aria-label="Next project">
+    <p class="sec-no mono" data-reveal>next →</p>
+    <a class="next-link" href="../keyprint/" data-cursor="open" data-reveal><span class="mono">02</span>KeyPrint</a>
+  </section>
 </main>
-<footer class="wrap foot">
-  <span>© Gokul D</span>
-  <a href="https://github.com/iamgokuld">GitHub profile <span aria-hidden="true">↗</span></a>
+
+<footer class="foot mono">
+  <span>Gokul. D</span>
+  <a href="https://github.com/iamgokuld" data-cursor="github">github ↗</a>
+  <a href="#content" data-cursor="top">back to y = 0 ↑</a>
 </footer>
 </body>
 </html>
