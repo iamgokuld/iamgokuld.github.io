@@ -71,7 +71,7 @@ addEventListener("pointermove", (e) => {
   if (!pointerSeen) { pointerSeen = true; lag.x = px.x; lag.y = px.y; pv.x = px.x; pv.y = px.y; }
   cursor.classList.remove("is-off");
 }, { passive: true });
-document.addEventListener("pointerleave", () => cursor.classList.add("is-off"));
+document.documentElement.addEventListener("mouseleave", () => cursor.classList.add("is-off"));
 
 // label the ring with whatever the hovered thing does
 document.addEventListener("pointerover", (e) => {
