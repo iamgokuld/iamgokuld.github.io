@@ -18,6 +18,16 @@
 </head>
 <body id="top">
 <a class="skip-link" href="#work">Skip to projects</a>
+
+<!-- Exclusive Effect #8: Clip-path reveal opening curtain -->
+<div class="clip-curtain" id="clip-curtain" aria-hidden="true" hidden>
+  <div class="clip-curtain-frame">
+    <span class="mono">GOKUL D · NEW DELHI</span>
+    <span class="clip-curtain-line"></span>
+    <span class="mono">PORTFOLIO</span>
+  </div>
+</div>
+
 <div class="pointer-tracker" aria-hidden="true" hidden>
   <span class="pointer-ring"></span>
   <span class="pointer-label">Open ↗</span>
@@ -37,37 +47,48 @@
 </header>
 
 <main>
-  <section class="hero container" aria-labelledby="page-title">
-    <div class="intro">
-      <p class="eyebrow">Mathematics · University of Delhi</p>
-      <h1 id="page-title">Gokul D<span>.</span></h1>
-      <p class="hero-lead">I build interactive software for the web.</p>
-      <p class="intro-copy">I study mathematics at DDUC in New Delhi. My projects range from a campus you can walk through to a virtual lab where you can repeat every experiment.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="#work">Explore projects <span aria-hidden="true">↓</span></a>
-        <a class="text-link" href="#notes">About me <span aria-hidden="true">↗</span></a>
+  <section class="hero-band" aria-labelledby="page-title">
+    <canvas class="hero-ambient" id="hero-ambient" aria-hidden="true"></canvas>
+    <div class="hero container">
+      <div class="intro">
+        <p class="eyebrow">Mathematics · University of Delhi</p>
+        <h1 id="page-title">Gokul D<span>.</span></h1>
+        <p class="hero-lead">I build interactive software for the web.</p>
+        <p class="intro-copy">I study mathematics at DDUC in New Delhi. My projects range from a campus you can walk through to a virtual lab where you can repeat every experiment.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Explore projects <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#notes">About me <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <!-- Exclusive Effect #1: Liquid cursor reveal on featured DDUC Campus 3D hero -->
+      <div class="hero-stage">
+        <a class="hero-project" id="hero-card" href="dduc-campus-3d/" aria-label="Open live site for featured project, DDUC Campus 3D">
+          <figure>
+            <div class="hero-image liquid-stage" data-pointer-surface data-liquid-stage>
+              <img class="liquid-base" src="assets/dduc-campus-3d.jpg" alt="An aerial view of the 3D DDUC campus with its academic buildings and tree-lined roads." width="1440" height="950" fetchpriority="high">
+              <img class="liquid-reveal-src" src="assets/dduc-campus-floors.webp" alt="" aria-hidden="true" hidden>
+              <canvas class="liquid-canvas" aria-hidden="true"></canvas>
+              <span class="hero-cue mono" id="hero-cue" aria-hidden="true">Stir cursor · Fluid floor reveal</span>
+            </div>
+            <figcaption>
+              <span><span class="figure-label mono">Featured interactive model</span><strong>DDUC Campus 3D</strong></span>
+              <span class="figure-arrow" aria-hidden="true">↗</span>
+            </figcaption>
+          </figure>
+        </a>
       </div>
     </div>
-    <a class="hero-project" href="dduc-campus-3d/" aria-label="Open live site for featured project, DDUC Campus 3D">
-      <figure>
-        <div class="hero-image" data-pointer-surface>
-          <img src="assets/dduc-campus-3d.jpg" alt="An aerial view of the 3D DDUC campus with its academic buildings and tree-lined roads." width="1440" height="950" fetchpriority="high">
-        </div>
-        <figcaption>
-          <span><span class="figure-label mono">Featured project</span><strong>DDUC Campus 3D</strong></span>
-          <span class="figure-arrow" aria-hidden="true">↗</span>
-        </figcaption>
-      </figure>
-    </a>
   </section>
 
+  <!-- Exclusive Effect #5: Genie scroll on Selected Work cards -->
   <section class="work container" id="work" aria-labelledby="work-title">
     <header class="section-heading" id="projects" data-scroll-reveal>
       <h2 id="work-title">Selected work</h2>
     </header>
 
-    <div class="project-grid">
-      <article class="project" data-scroll-reveal>
+    <div class="project-grid" data-genie-grid>
+      <article class="project" data-scroll-reveal data-genie-card>
         <div class="project-media" data-pointer-surface>
           <img class="project-image" src="assets/dduc-campus-floors.webp" alt="The academic block in the DDUC campus model with its floors pulled apart and labelled." width="1120" height="630" loading="lazy" decoding="async">
         </div>
@@ -82,7 +103,7 @@
         </div>
       </article>
 
-      <article class="project" data-scroll-reveal>
+      <article class="project" data-scroll-reveal data-genie-card>
         <div class="project-media" data-pointer-surface>
           <img class="project-image keyprint-image" src="assets/keyprint.jpg" alt="KeyPrint’s walkthrough shows how the experiment learns a typing pattern and checks it." width="1440" height="950" loading="lazy" decoding="async">
         </div>
@@ -97,7 +118,7 @@
         </div>
       </article>
 
-      <article class="project" data-scroll-reveal>
+      <article class="project" data-scroll-reveal data-genie-card>
         <div class="project-media" data-pointer-surface>
           <img class="project-image bench-image" src="assets/open-simulation-bench.jpg" alt="Open Simulation Bench showing a sample starch-film experiment, instrument readings, and a drying curve." width="1128" height="722" loading="lazy" decoding="async">
         </div>
@@ -112,12 +133,13 @@
         </div>
       </article>
 
-      <article class="project" data-scroll-reveal>
-        <div class="project-media ticket-image" data-pointer-surface aria-hidden="true">
-          <div class="ticket">
-            <span class="mono">PEHLE AAP · CANTEEN</span>
-            <strong>A-07</strong>
-            <span class="ticket-status mono">Ready for pickup</span>
+      <article class="project" data-scroll-reveal data-genie-card>
+        <!-- Exclusive Effect #6: 3D product flip on Pehle Aap canteen token -->
+        <div class="project-media ticket-image" data-pointer-surface data-flip-ticket role="button" tabindex="0" aria-label="Flip Pehle Aap pickup token to inspect live order status">
+          <div class="ticket" id="pehle-ticket" data-state="0">
+            <span class="mono" data-ticket-top>PEHLE AAP · CANTEEN</span>
+            <strong data-ticket-code>A-07</strong>
+            <span class="ticket-status mono" data-ticket-status>Ready for pickup</span>
           </div>
         </div>
         <div class="project-body">
@@ -161,11 +183,18 @@
     </div>
   </section>
 
-  <section class="about container" id="notes" aria-labelledby="about-title">
-    <h2 id="about-title">About me</h2>
-    <div class="about-copy" data-scroll-reveal>
-      <p>I’m a B.Sc. (Hons.) Mathematics student at Deen Dayal Upadhyaya College, University of Delhi. I’m interested in what happens when you give someone a model they can manipulate for themselves.</p>
-      <p>For me, that can mean letting someone walk through a campus before they arrive or setting up an experiment they can rerun with the same inputs. I like building small tools people can try right away.</p>
+  <!-- Exclusive Effect #10: Agentic build on About me -->
+  <section class="about container agentic-section" id="notes" aria-labelledby="about-title">
+    <div class="agentic-cursors" aria-hidden="true">
+      <span class="agent-cursor" data-agent="layout"><svg viewBox="0 0 18 18" width="13" height="13"><path d="M2 2l5.2 13.5 2.1-4.8 4.8-2.1z" fill="currentColor"/></svg><em class="mono">Layout</em></span>
+      <span class="agent-cursor" data-agent="typeset"><svg viewBox="0 0 18 18" width="13" height="13"><path d="M2 2l5.2 13.5 2.1-4.8 4.8-2.1z" fill="currentColor"/></svg><em class="mono">Typeset</em></span>
+      <span class="agent-cursor" data-agent="math"><svg viewBox="0 0 18 18" width="13" height="13"><path d="M2 2l5.2 13.5 2.1-4.8 4.8-2.1z" fill="currentColor"/></svg><em class="mono">Math</em></span>
+      <span class="agent-cursor" data-agent="verify"><svg viewBox="0 0 18 18" width="13" height="13"><path d="M2 2l5.2 13.5 2.1-4.8 4.8-2.1z" fill="currentColor"/></svg><em class="mono">Verify</em></span>
+    </div>
+    <h2 id="about-title" class="agentic-block">About me</h2>
+    <div class="about-copy">
+      <p class="agentic-block">I’m a B.Sc. (Hons.) Mathematics student at Deen Dayal Upadhyaya College, University of Delhi. I’m interested in what happens when you give someone a model they can manipulate for themselves.</p>
+      <p class="agentic-block">For me, that can mean letting someone walk through a campus before they arrive or setting up an experiment they can rerun with the same inputs. I like building small tools people can try right away.</p>
     </div>
   </section>
 

@@ -249,7 +249,7 @@ a.row-link:hover .row-title, a.row-link:focus-visible .row-title { transform: tr
 .cursor { display: none; }
 .has-cursor, .has-cursor a, .has-cursor input, .has-cursor .row-link { cursor: none; }
 .has-cursor .cursor { display: block; }
-.cursor > * { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 40; }
+.cursor > * { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 60; }
 .dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--red); }
 .ring {
   width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
@@ -390,3 +390,95 @@ a.row-link:hover .row-title, a.row-link:focus-visible .row-title { transform: tr
 
 /* condensed display type squeezes word gaps; open them back up */
 .name, .row-title, .sec-head h2, .contact-title, .next-link, .does h3 { word-spacing: .12em; }
+
+/* ==== Project-sheet layout & exclusive motion effects ==== */
+
+/* Above-the-fold two-column opening spread on desktop so title, specs & fig. 1 land on screen 1 */
+@media (min-width: 960px) {
+  .sheet main {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    column-gap: clamp(1.8rem, 4vw, 3.8rem);
+    align-items: center;
+  }
+  .sheet main > section:not(.p-hero) { grid-column: 1 / -1; }
+  .sheet .p-hero {
+    grid-column: 1; padding: 5.5rem 0 2rem var(--pad);
+    min-height: calc(100svh - 3.5rem);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .sheet .p-title { font-size: clamp(3.4rem, 6.4vw, 6.4rem); line-height: .86; }
+  .sheet .p-line { font-size: clamp(1.1rem, 1.65vw, 1.48rem); margin-top: 1.1rem; }
+  .sheet .spec { margin-top: 1.75rem; }
+  .sheet .p-fig { grid-column: 2; margin: 5.2rem var(--pad) 2rem 0; align-self: center; }
+  .sheet .p-fig a { box-shadow: 0 24px 56px rgba(20, 20, 19, .14); }
+}
+
+/* Exclusive Effect #2: 3D Page Flythrough (DDUC Campus 3D sheet only) */
+.sheet .bar-fly {
+  padding: .24rem .62rem; border: 1px solid var(--ink); border-radius: 999px;
+  background: transparent; color: var(--ink); cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.sheet .bar-fly:hover,
+.sheet .bar-fly[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.sheet main { transform-origin: 50% 24vh; transition: transform .5s cubic-bezier(.16, 1, .3, 1), box-shadow .5s ease; }
+.sheet.is-flythrough main {
+  background: var(--paper);
+  box-shadow: 0 36px 80px rgba(20, 20, 19, .2), 0 0 0 1px var(--ink);
+  transform: perspective(1600px) rotateX(var(--fly-tilt, 24deg)) scale(.84) translateZ(-60px);
+}
+
+/* Interactive figure canvas (Exclusive #4 Particle disintegration on KeyPrint, #3 Momentum on Sim Bench) */
+.p-fig-frame { position: relative; overflow: hidden; }
+.p-fig-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; pointer-events: none; z-index: 2;
+}
+.p-fig-frame[data-sheet-momentum] .p-fig-canvas { pointer-events: auto; cursor: pointer; }
+
+/* Exclusive Effect #9: Cylinder Carousel toggle (DDUC Campus 3D sheet §1 only) */
+.sec-head-tools {
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: .6rem 1.5rem;
+}
+.sheet-view-group { display: inline-flex; align-items: center; gap: .35rem; }
+.sheet-pill {
+  padding: .24rem .62rem; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--paper); color: var(--soft); cursor: pointer;
+}
+.sheet-pill[aria-pressed="true"], .sheet-pill:hover {
+  background: var(--ink); border-color: var(--ink); color: var(--paper);
+}
+.does-stage.is-cylinder {
+  position: relative; height: clamp(19rem, 30vw, 24rem);
+  margin-left: 4.5rem; perspective: 1200px; overflow: hidden;
+  border: 1px solid var(--ink); background: var(--paper);
+  cursor: grab; user-select: none; touch-action: pan-y;
+}
+.does-stage.is-cylinder.is-dragging { cursor: grabbing; }
+.does-stage.is-cylinder .does {
+  position: absolute; inset: 0; margin: 0; border: 0; display: block;
+  transform-style: preserve-3d;
+}
+.does-stage.is-cylinder .does li {
+  position: absolute; top: 50%; left: 50%;
+  width: clamp(13rem, 21vw, 17rem); margin-left: calc(clamp(13rem, 21vw, 17rem) / -2);
+  margin-top: -6.2rem; padding: 1.1rem 1.2rem;
+  border: 1px solid var(--ink); background: var(--paper);
+  box-shadow: 0 14px 28px rgba(20, 20, 19, .12);
+  transition: none;
+}
+
+/* Exclusive Effect #7: Hyperspace Tunnel transition (KeyPrint sheet next → only) */
+.next.has-tunnel { position: relative; overflow: hidden; margin-top: clamp(3rem, 8vh, 5rem); border-top: 1px solid var(--ink); }
+.next-tunnel {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; pointer-events: none; opacity: .34;
+}
+.next.has-tunnel > *:not(.next-tunnel) { position: relative; z-index: 2; }
+
+@media (max-width: 760px) {
+  .sheet .bar-fly { display: none; }
+  .does-stage.is-cylinder { margin-left: 0; }
+}

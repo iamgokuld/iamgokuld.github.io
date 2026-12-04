@@ -50,9 +50,13 @@
     </dl>
   </section>
 
+  <!-- Exclusive Effect #4: Particle Disintegration -->
   <figure class="p-fig" data-reveal>
-    <a href="../../assets/keyprint.jpg" data-cursor="full size"><img src="../../assets/keyprint.jpg" alt="KeyPrint walkthrough screen explaining what it measures while you type." width="1440" height="950"></a>
-    <figcaption class="mono"><span>fig. 1</span>The walkthrough, before enrolment.</figcaption>
+    <a class="p-fig-frame" href="../../assets/keyprint.jpg" data-cursor="scatter" data-sheet-particles>
+      <img src="../../assets/keyprint.jpg" alt="KeyPrint walkthrough screen explaining what it measures while you type." width="1440" height="950">
+      <canvas class="p-fig-canvas" aria-hidden="true"></canvas>
+    </a>
+    <figcaption class="mono"><span>fig. 1</span>The walkthrough, before enrolment — pass cursor across to scatter the keystroke particle field.</figcaption>
   </figure>
 
   <section aria-labelledby="does-title">
@@ -66,9 +70,11 @@
     <ol class="how"><li data-reveal><span class="mono">i.</span><p>Scaled Manhattan: compares the timing gaps, scaled to the spread you usually show.</p></li><li data-reveal><span class="mono">ii.</span><p>Mahalanobis: how far the attempt sits from your usual pattern, given how the timings move together.</p></li><li data-reveal><span class="mono">iii.</span><p>Nearest neighbour: does this attempt look like one of your own past tries?</p></li></ol>
   </section>
 
-  <section class="next" aria-label="Next project">
+  <!-- Exclusive Effect #7: Hyperspace Tunnel transition -->
+  <section class="next has-tunnel" aria-label="Next project">
+    <canvas class="next-tunnel" aria-hidden="true"></canvas>
     <p class="sec-no mono" data-reveal>next →</p>
-    <a class="next-link" href="../open-simulation-bench/" data-cursor="open" data-reveal><span class="mono">03</span>Open Simulation Bench</a>
+    <a class="next-link" href="../open-simulation-bench/" data-cursor="warp" data-reveal><span class="mono">03</span>Open Simulation Bench</a>
   </section>
 </main>
 

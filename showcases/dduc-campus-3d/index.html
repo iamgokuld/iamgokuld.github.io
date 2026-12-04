@@ -34,6 +34,8 @@
   <nav aria-label="Project">
     <a href="../../#projects" data-cursor="§1">← All work</a>
     <a href="../keyprint/" data-cursor="02">Next: KeyPrint</a>
+    <!-- Exclusive Effect #2: 3D Page Flythrough -->
+    <button type="button" class="bar-fly mono" aria-pressed="false" data-cursor="3D">3D flythrough</button>
   </nav>
 </header>
 
@@ -55,9 +57,21 @@
     <figcaption class="mono"><span>fig. 1</span>Campus from above, the default orbit view.</figcaption>
   </figure>
 
+  <!-- Exclusive Effect #9: Cylinder Carousel toggle -->
   <section aria-labelledby="does-title">
-    <header class="sec-head" data-reveal><p class="sec-no mono">§1</p><h2 id="does-title">What you can do</h2></header>
-    <ol class="does"><li data-reveal><span class="mono">01</span><h3>Orbit</h3><p>Spin the whole campus around and zoom in from any side.</p></li><li data-reveal><span class="mono">02</span><h3>Explode floors</h3><p>Pull each building apart level by level to see what&#x27;s inside. Mostly classrooms.</p></li><li data-reveal><span class="mono">03</span><h3>Walk it</h3><p>Drop to a 360° street-level view and walk on W A S D, or use the joystick on a phone.</p></li><li data-reveal><span class="mono">04</span><h3>Fly to a building</h3><p>Double-tap any building and the camera flies you there.</p></li><li data-reveal><span class="mono">05</span><h3>Add students</h3><p>Put 0 to 40 walking students on the loop road from the Simulation menu.</p></li><li data-reveal><span class="mono">06</span><h3>Hostel garden</h3><p>One button takes you to the boys hostel&#x27;s sitting place, orange benches and all.</p></li></ol>
+    <header class="sec-head" data-reveal>
+      <p class="sec-no mono">§1</p>
+      <div class="sec-head-tools">
+        <h2 id="does-title">What you can do</h2>
+        <div class="sheet-view-group" role="group" aria-label="Feature layout">
+          <button type="button" class="sheet-pill mono js-does-grid" aria-pressed="true">Grid</button>
+          <button type="button" class="sheet-pill mono js-does-cyl" aria-pressed="false">3D Cylinder</button>
+        </div>
+      </div>
+    </header>
+    <div class="does-stage" data-sheet-cylinder>
+      <ol class="does"><li data-reveal><span class="mono">01</span><h3>Orbit</h3><p>Spin the whole campus around and zoom in from any side.</p></li><li data-reveal><span class="mono">02</span><h3>Explode floors</h3><p>Pull each building apart level by level to see what&#x27;s inside. Mostly classrooms.</p></li><li data-reveal><span class="mono">03</span><h3>Walk it</h3><p>Drop to a 360° street-level view and walk on W A S D, or use the joystick on a phone.</p></li><li data-reveal><span class="mono">04</span><h3>Fly to a building</h3><p>Double-tap any building and the camera flies you there.</p></li><li data-reveal><span class="mono">05</span><h3>Add students</h3><p>Put 0 to 40 walking students on the loop road from the Simulation menu.</p></li><li data-reveal><span class="mono">06</span><h3>Hostel garden</h3><p>One button takes you to the boys hostel&#x27;s sitting place, orange benches and all.</p></li></ol>
+    </div>
   </section>
 
   <section aria-labelledby="how-title">
