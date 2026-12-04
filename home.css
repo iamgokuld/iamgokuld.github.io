@@ -135,6 +135,10 @@ section { padding: clamp(5rem, 12vh, 9rem) var(--pad) 0; }
   transition: transform .5s cubic-bezier(.2,.7,.2,1), color .3s;
 }
 .row-line { font-size: clamp(1rem, 1.4vw, 1.2rem); color: var(--soft); }
+.showcase-link {
+  display: block; width: fit-content; margin-top: .45rem; color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: .25em;
+}
 a.row-link:hover .row-title, a.row-link:focus-visible .row-title { transform: translateX(.6rem); color: var(--red); }
 @media (prefers-reduced-motion: reduce) { a.row-link:hover .row-title { transform: none; } }
 .row-no { align-self: start; padding-top: .7em; }
@@ -145,7 +149,6 @@ a.row-link:hover .row-title, a.row-link:focus-visible .row-title { transform: tr
 }
 .row-body p:not(.meta) { grid-column: 1; }
 .row-body .meta { grid-column: 1; color: var(--ink); }
-.meta a { text-underline-offset: .25em; text-decoration-color: var(--red); }
 .row-img { display: none; }
 .row-text .row-body { grid-template-columns: minmax(0, 36rem) auto; }
 .token {
@@ -321,14 +324,13 @@ a.row-link:hover .row-title, a.row-link:focus-visible .row-title { transform: tr
   letter-spacing: -.015em;
 }
 .spec {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: clamp(2rem, 5vh, 3.5rem); border-block: 1px solid var(--ink);
 }
 .spec div { padding: .8rem 1rem .9rem 0; }
 .spec div + div { padding-left: 1rem; border-left: 1px solid var(--rule); }
 .spec dt { color: var(--soft); margin-bottom: .25rem; }
 .spec dd { color: var(--ink); font-size: .85rem; }
-.spec a { text-underline-offset: .25em; text-decoration-color: var(--red); }
 .p-fig { margin: clamp(2.5rem, 6vh, 4rem) var(--pad) 0; }
 .p-fig a { display: block; border: 1px solid var(--ink); background: var(--paper); padding: clamp(.5rem, 1.4vw, 1rem); }
 .p-fig img { width: 100%; }
@@ -366,7 +368,9 @@ a.row-link:hover .row-title, a.row-link:focus-visible .row-title { transform: tr
 @media (prefers-reduced-motion: reduce) { .next-link:hover { transform: none; } }
 @media (max-width: 900px) {
   .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .spec div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .spec div:nth-child(3) {
+    grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--rule);
+  }
   .does { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .does li, .does li:not(:nth-child(3n+1)) { padding: 1.2rem 1.2rem 1.4rem 0; border-left: 0; }
   .does li:nth-child(2n) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
