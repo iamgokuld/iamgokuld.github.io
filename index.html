@@ -14,9 +14,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="portfolio.css">
   <script src="rhythm.js" defer></script>
+  <script type="module" src="portfolio-motion.js"></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#work">Skip to projects</a>
+<div class="pointer-tracker" aria-hidden="true" hidden>
+  <span class="pointer-ring"></span>
+  <span class="pointer-label">Open ↗</span>
+</div>
 
 <header class="site-header">
   <div class="container header-inner">
@@ -28,6 +33,7 @@
     </nav>
     <a class="header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
   </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
 </header>
 
 <main>
@@ -44,7 +50,7 @@
     </div>
     <a class="hero-project" href="dduc-campus-3d/" aria-label="Open live site for featured project, DDUC Campus 3D">
       <figure>
-        <div class="hero-image">
+        <div class="hero-image" data-pointer-surface>
           <img src="assets/dduc-campus-3d.jpg" alt="An aerial view of the 3D DDUC campus with its academic buildings and tree-lined roads." width="1440" height="950" fetchpriority="high">
         </div>
         <figcaption>
@@ -56,13 +62,15 @@
   </section>
 
   <section class="work container" id="work" aria-labelledby="work-title">
-    <header class="section-heading" id="projects">
+    <header class="section-heading" id="projects" data-scroll-reveal>
       <h2 id="work-title">Selected work</h2>
     </header>
 
     <div class="project-grid">
-      <article class="project">
-        <img class="project-image" src="assets/dduc-campus-floors.webp" alt="The academic block in the DDUC campus model with its floors pulled apart and labelled." width="1120" height="630" loading="lazy" decoding="async">
+      <article class="project" data-scroll-reveal>
+        <div class="project-media" data-pointer-surface>
+          <img class="project-image" src="assets/dduc-campus-floors.webp" alt="The academic block in the DDUC campus model with its floors pulled apart and labelled." width="1120" height="630" loading="lazy" decoding="async">
+        </div>
         <div class="project-body">
           <p class="eyebrow">3D visualization</p>
           <h3>DDUC Campus 3D</h3>
@@ -74,8 +82,10 @@
         </div>
       </article>
 
-      <article class="project">
-        <img class="project-image keyprint-image" src="assets/keyprint.jpg" alt="KeyPrint’s walkthrough shows how the experiment learns a typing pattern and checks it." width="1440" height="950" loading="lazy" decoding="async">
+      <article class="project" data-scroll-reveal>
+        <div class="project-media" data-pointer-surface>
+          <img class="project-image keyprint-image" src="assets/keyprint.jpg" alt="KeyPrint’s walkthrough shows how the experiment learns a typing pattern and checks it." width="1440" height="950" loading="lazy" decoding="async">
+        </div>
         <div class="project-body">
           <p class="eyebrow">Keystroke dynamics</p>
           <h3>KeyPrint</h3>
@@ -87,8 +97,10 @@
         </div>
       </article>
 
-      <article class="project">
-        <img class="project-image bench-image" src="assets/open-simulation-bench.jpg" alt="Open Simulation Bench showing a sample starch-film experiment, instrument readings, and a drying curve." width="1128" height="722" loading="lazy" decoding="async">
+      <article class="project" data-scroll-reveal>
+        <div class="project-media" data-pointer-surface>
+          <img class="project-image bench-image" src="assets/open-simulation-bench.jpg" alt="Open Simulation Bench showing a sample starch-film experiment, instrument readings, and a drying curve." width="1128" height="722" loading="lazy" decoding="async">
+        </div>
         <div class="project-body">
           <p class="eyebrow">Scientific simulation</p>
           <h3>Open Simulation Bench</h3>
@@ -100,8 +112,8 @@
         </div>
       </article>
 
-      <article class="project">
-        <div class="ticket-image" aria-hidden="true">
+      <article class="project" data-scroll-reveal>
+        <div class="project-media ticket-image" data-pointer-surface aria-hidden="true">
           <div class="ticket">
             <span class="mono">PEHLE AAP · CANTEEN</span>
             <strong>A-07</strong>
@@ -119,7 +131,7 @@
   </section>
 
   <section class="demo container" id="rhythm" aria-labelledby="rhythm-title">
-    <div class="demo-panel">
+    <div class="demo-panel" data-scroll-reveal>
       <div class="demo-intro">
         <p class="eyebrow">From KeyPrint</p>
         <h2 id="rhythm-title">See your typing rhythm</h2>
@@ -151,14 +163,14 @@
 
   <section class="about container" id="notes" aria-labelledby="about-title">
     <h2 id="about-title">About me</h2>
-    <div class="about-copy">
+    <div class="about-copy" data-scroll-reveal>
       <p>I’m a B.Sc. (Hons.) Mathematics student at Deen Dayal Upadhyaya College, University of Delhi. I’m interested in what happens when you give someone a model they can manipulate for themselves.</p>
       <p>For me, that can mean letting someone walk through a campus before they arrive or setting up an experiment they can rerun with the same inputs. I like building small tools people can try right away.</p>
     </div>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="container contact-inner">
+    <div class="container contact-inner" data-scroll-reveal>
       <div>
         <h2 id="contact-title">Let’s work together.</h2>
         <p>Reach out about a hackathon, a research idea, or a tool you’re building.</p>
