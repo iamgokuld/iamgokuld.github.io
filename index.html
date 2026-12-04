@@ -1,172 +1,179 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Gokul D, maths student at DDUC, University of Delhi. A 3D campus you can walk through, a password that checks how you type, a lab that reruns itself, a canteen queue that disappears.">
-<meta name="theme-color" content="#f2eee4">
-<title>Gokul D · plotted work</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="./home.css">
-<script src="./home.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gokul D studies mathematics at the University of Delhi and builds interactive web projects, including a 3D campus map, a typing experiment, and a virtual lab.">
+  <meta name="theme-color" content="#f7f4ec">
+  <meta property="og:title" content="Gokul D · Interactive web projects">
+  <meta property="og:description" content="Explore a 3D campus, try a keystroke experiment, and run a virtual lab.">
+  <meta property="og:image" content="https://iamgokuld.github.io/assets/dduc-campus-3d.jpg">
+  <title>Gokul D · Interactive web projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="rhythm.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#work">Skip to work</a>
+<body id="top">
+<a class="skip-link" href="#work">Skip to projects</a>
 
-<!-- cursor layer: built for mouse users only, hidden from assistive tech -->
-<div class="cursor is-off" aria-hidden="true">
-  <span class="hair hair-x"></span><span class="hair hair-y"></span>
-  <span class="ring"><span class="ring-label"></span></span>
-  <span class="dot"></span>
-</div>
-<figure class="preview" aria-hidden="true"><img alt="" src="assets/dduc-campus-3d.jpg"></figure>
-
-<!-- the margin curve: drawn as you scroll -->
-<svg class="curve" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true">
-  <path class="curve-axis" d="M30 0V1000"/>
-  <path class="curve-line" d="M30 0 C 55 60, 55 140, 30 200 S 5 340, 30 400 S 55 540, 30 600 S 5 740, 30 800 S 55 940, 30 1000"/>
-</svg>
-<p class="curve-label mono" aria-hidden="true">f(scroll) = <span class="js-p">0.00</span></p>
-
-<header class="bar">
-  <a class="mark mono" href="#top" data-cursor="top">gokul.d</a>
-  <p class="readout mono" aria-hidden="true">x <span class="js-x">0000</span> &nbsp;y <span class="js-y">0000</span></p>
-  <nav aria-label="Sections">
-    <a href="#work" data-cursor="§1">Work</a>
-    <a href="#rhythm" data-cursor="§2">Rhythm</a>
-    <a href="#notes" data-cursor="§3">Notes</a>
-    <a href="#contact" data-cursor="§4">Contact</a>
-  </nav>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="./">Gokul D<span aria-hidden="true">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Projects</a>
+      <a href="#rhythm">Typing demo</a>
+      <a href="#notes">About</a>
+    </nav>
+    <a class="header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+  </div>
 </header>
 
-<main id="top">
-  <section class="hero" aria-labelledby="name">
-    <p class="banner mono">==== gokul.d ==== B.Sc. (H) Mathematics · DDUC, University of Delhi · Dwarka, New Delhi</p>
-    <h1 id="name" class="name" aria-label="Gokul D"><span class="name-row" data-morph>Gokul</span><span class="name-row name-row-2" data-morph>D<i class="dot-i">.</i></span></h1>
-    <div class="hero-foot">
-      <p class="lede" data-reveal>I study proofs by day and build software in the margins. A campus you can walk through with the roofs off, a password that checks <em>how</em> you type it, a lab where every result reruns, and a canteen app that swaps the queue for a token.</p>
-      <p class="fig mono" data-reveal>fig. 0 &nbsp;<span class="fig-mouse">Your cursor, plotted. Move it.<br></span><span class="fig-touch">On a phone: §2 reads the rhythm of your thumbs.</span></p>
+<main>
+  <section class="hero container" aria-labelledby="page-title">
+    <div class="intro">
+      <p class="eyebrow">Mathematics · University of Delhi</p>
+      <h1 id="page-title">Gokul D<span>.</span></h1>
+      <p class="hero-lead">I build interactive software for the web.</p>
+      <p class="intro-copy">I study mathematics at DDUC in New Delhi. My projects range from a campus you can walk through to a virtual lab where you can repeat every experiment.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#work">Explore projects <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#notes">About me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <a class="hero-project" href="dduc-campus-3d/" aria-label="Open live site for featured project, DDUC Campus 3D">
+      <figure>
+        <div class="hero-image">
+          <img src="assets/dduc-campus-3d.jpg" alt="An aerial view of the 3D DDUC campus with its academic buildings and tree-lined roads." width="1440" height="950" fetchpriority="high">
+        </div>
+        <figcaption>
+          <span><span class="figure-label mono">Featured project</span><strong>DDUC Campus 3D</strong></span>
+          <span class="figure-arrow" aria-hidden="true">↗</span>
+        </figcaption>
+      </figure>
+    </a>
+  </section>
+
+  <section class="work container" id="work" aria-labelledby="work-title">
+    <header class="section-heading" id="projects">
+      <h2 id="work-title">Selected work</h2>
+    </header>
+
+    <div class="project-grid">
+      <article class="project">
+        <img class="project-image" src="assets/dduc-campus-floors.webp" alt="The academic block in the DDUC campus model with its floors pulled apart and labelled." width="1120" height="630" loading="lazy" decoding="async">
+        <div class="project-body">
+          <p class="eyebrow">3D visualization</p>
+          <h3>DDUC Campus 3D</h3>
+          <p class="project-description">Explore my college from above, walk its roads at street level, or pull apart the academic block floor by floor.</p>
+          <div class="project-actions">
+            <a class="button button-primary" href="dduc-campus-3d/" aria-label="Open live site for DDUC Campus 3D">Open live site <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="showcases/dduc-campus-3d/" aria-label="Read showcase for DDUC Campus 3D">Read showcase <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <img class="project-image keyprint-image" src="assets/keyprint.jpg" alt="KeyPrint’s walkthrough shows how the experiment learns a typing pattern and checks it." width="1440" height="950" loading="lazy" decoding="async">
+        <div class="project-body">
+          <p class="eyebrow">Keystroke dynamics</p>
+          <h3>KeyPrint</h3>
+          <p class="project-description">A browser experiment that checks how you type a password. Three statistical detectors vote using your key hold times and the gaps between presses.</p>
+          <div class="project-actions">
+            <a class="button button-primary" href="keyprint/" aria-label="Open live site for KeyPrint">Open live site <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="showcases/keyprint/" aria-label="Read showcase for KeyPrint">Read showcase <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <img class="project-image bench-image" src="assets/open-simulation-bench.jpg" alt="Open Simulation Bench showing a sample starch-film experiment, instrument readings, and a drying curve." width="1128" height="722" loading="lazy" decoding="async">
+        <div class="project-body">
+          <p class="eyebrow">Scientific simulation</p>
+          <h3>Open Simulation Bench</h3>
+          <p class="project-description">Cast a starch film or cool a cup of tea. Compare the model’s predictions with simulated measurements, then replay the trial with the same seed.</p>
+          <div class="project-actions">
+            <a class="button button-primary" href="open-simulation-bench/" aria-label="Open live site for Open Simulation Bench">Open live site <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="showcases/open-simulation-bench/" aria-label="Read showcase for Open Simulation Bench">Read showcase <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="ticket-image" aria-hidden="true">
+          <div class="ticket">
+            <span class="mono">PEHLE AAP · CANTEEN</span>
+            <strong>A-07</strong>
+            <span class="ticket-status mono">Ready for pickup</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Campus tools</p>
+          <h3>Pehle Aap</h3>
+          <p class="project-description">A canteen ordering app that replaces the queue with a pickup token. Students order and pay by UPI, and kitchen staff update their order status in real time.</p>
+          <p class="project-stack mono">Supabase Postgres · Realtime</p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <div class="ticker mono" aria-hidden="true"><div class="ticker-track">
-    <span>orbit</span><span>explode floors</span><span>walk on W A S D</span><span>enrol × 10</span><span>2 of 3 detectors</span><span>seed 116722</span><span>token A-07</span><span>pay by UPI</span><span>orbit</span><span>explode floors</span><span>walk on W A S D</span><span>enrol × 10</span><span>2 of 3 detectors</span><span>seed 116722</span><span>token A-07</span><span>pay by UPI</span>
-  </div></div>
-
-  <span id="projects" aria-hidden="true"></span>
-  <section id="work" class="work" aria-labelledby="work-title">
-    <header class="sec-head" data-reveal>
-      <p class="sec-no mono">§1</p>
-      <h2 id="work-title">Work, in order of how lost you'd be without it</h2>
-    </header>
-
-    <ol class="rows">
-      <li class="row" data-reveal data-img="assets/dduc-campus-3d.jpg">
-        <a class="row-link" href="dduc-campus-3d/" data-cursor="walk in">
-          <span class="row-no mono">01</span>
-          <span class="row-title">DDUC Campus 3D</span>
-          <span class="row-line">My college, with the roofs off.<span class="project-link-label mono">Open live site <span aria-hidden="true">→</span></span></span>
-        </a>
-        <div class="row-body">
-          <img class="row-img" src="assets/dduc-campus-3d.jpg" alt="Aerial view of the anime-styled DDUC campus model with its academic block, hostels and loop road." width="1440" height="950" loading="lazy" decoding="async">
-          <p>Deen Dayal Upadhyaya College, Sector 3, Dwarka, rebuilt in the browser. Orbit it, pull buildings apart floor by floor, drop to street level and walk on W A S D, or double-tap a building to fly there. On a phone, there's a joystick in the corner. You can put up to 40 students on the loop road. They never skip the samosa queue.</p>
-          <p class="meta mono">Three.js r128 · one page · phone joystick · <a href="showcases/dduc-campus-3d/" data-cursor="showcase" aria-label="View showcase for DDUC Campus 3D">View showcase</a></p>
+  <section class="demo container" id="rhythm" aria-labelledby="rhythm-title">
+    <div class="demo-panel">
+      <div class="demo-intro">
+        <p class="eyebrow">From KeyPrint</p>
+        <h2 id="rhythm-title">See your typing rhythm</h2>
+        <p>Watch the timing of your keystrokes change as you type. The demo keeps your text and timing in this tab.</p>
+        <div class="demo-controls" hidden>
+          <label for="rhythm-input">Type a few words</label>
+          <div class="input-row">
+            <input id="rhythm-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="140" placeholder="the quick brown fox" aria-describedby="rhythm-note">
+            <button type="button" id="rhythm-reset" disabled>Reset</button>
+          </div>
+          <p id="rhythm-note" class="mono">On-screen keyboards may report only the gaps.</p>
         </div>
-      </li>
-
-      <li class="row" data-reveal data-img="assets/keyprint.jpg">
-        <a class="row-link" href="keyprint/" data-cursor="type">
-          <span class="row-no mono">02</span>
-          <span class="row-title">KeyPrint</span>
-          <span class="row-line">Someone can learn your password. Not your rhythm.<span class="project-link-label mono">Open live site <span aria-hidden="true">→</span></span></span>
-        </a>
-        <div class="row-body">
-          <img class="row-img" src="assets/keyprint.jpg" alt="KeyPrint walkthrough explaining what it measures as a person types." width="1440" height="950" loading="lazy" decoding="async">
-          <p>You type your password ten times. KeyPrint learns how long you hold each key and how long you take to reach the next. After that, three detectors score every attempt and two of the three have to agree it's you. Hand the keyboard to a friend who knows the password, and it turns them down anyway. Only salted PBKDF2-SHA-256 hashes are kept, and only in your browser.</p>
-          <p class="meta mono">keystroke dynamics · benchmarked on the CMU dataset · <a href="showcases/keyprint/" data-cursor="showcase" aria-label="View showcase for KeyPrint">View showcase</a></p>
-        </div>
-      </li>
-
-      <li class="row" data-reveal data-img="assets/open-simulation-bench.jpg">
-        <a class="row-link" href="open-simulation-bench/" data-cursor="run it">
-          <span class="row-no mono">03</span>
-          <span class="row-title">Open Simulation Bench</span>
-          <span class="row-line">A lab where every result can be run again.<span class="project-link-label mono">Open live site <span aria-hidden="true">→</span></span></span>
-        </a>
-        <div class="row-body">
-          <img class="row-img" src="assets/open-simulation-bench.jpg" alt="The virtual starch-film experiment with instruments, controls and a drying curve." width="1128" height="722" loading="lazy" decoding="async">
-          <p>A virtual bench that puts what a model predicts next to what simulated instruments actually read, noise and losses included. Starch-film casting goes from weigh to heat to cast to dry to measure, and a cup of tea cools to show the engine isn't tied to one experiment. Every run is seeded. Seed 116722 always gives the same film.</p>
-          <p class="meta mono">one HTML file · no build step · MIT · <a href="showcases/open-simulation-bench/" data-cursor="showcase" aria-label="View showcase for Open Simulation Bench">View showcase</a></p>
-        </div>
-      </li>
-
-      <li class="row row-text" data-reveal>
-        <div class="row-link" data-cursor="A-07">
-          <span class="row-no mono">04</span>
-          <span class="row-title">Pehle Aap</span>
-          <span class="row-line">The canteen queue, replaced by a token.</span>
-        </div>
-        <div class="row-body">
-          <div class="token mono" aria-hidden="true"><span>A-07</span><small>Ready</small></div>
-          <p>Students order from the college canteen and pay the canteen's UPI ID by QR. They get a token like <span class="mono">A-07</span>, and their phone flips to <em>Ready</em> the moment the kitchen taps it. Staff run a second app that takes orders from Received to Preparing to Ready to Collected. Prices are worked out in the database, not on the phone.</p>
-          <p class="meta mono">Supabase Postgres + Realtime · plain HTML/JS · repo private for now</p>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <section id="rhythm" class="rhythm" aria-labelledby="rhythm-title">
-    <header class="sec-head" data-reveal>
-      <p class="sec-no mono">§2</p>
-      <h2 id="rhythm-title">KeyPrint, in miniature</h2>
-    </header>
-    <div class="rhythm-grid" data-reveal>
-      <div>
-        <label class="mono" for="rhythm-input">Type anything. Only the gaps get read.</label>
-        <input id="rhythm-input" class="rhythm-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="the quick brown fox" data-cursor="type">
-        <p class="rhythm-note mono">Hold time is drawn up, flight time between keys is drawn down. Nothing leaves this tab.</p>
+        <a class="text-link" href="keyprint/">Try the full KeyPrint demo <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="scope">
+      <div class="scope" hidden>
+        <ul class="scope-legend mono">
+          <li><span class="legend-hold" aria-hidden="true"></span>Key hold</li>
+          <li><span class="legend-gap" aria-hidden="true"></span>Gap between keys</li>
+        </ul>
         <div class="scope-plot" aria-hidden="true"></div>
-        <dl class="scope-stats mono">
-          <div><dt>mean hold</dt><dd class="js-hold">— ms</dd></div>
-          <div><dt>mean flight</dt><dd class="js-flight">— ms</dd></div>
-          <div><dt>keys</dt><dd class="js-keys">0</dd></div>
+        <dl class="scope-stats">
+          <div><dt>Mean hold</dt><dd id="mean-hold">—</dd></div>
+          <div><dt>Mean gap</dt><dd id="mean-gap">—</dd></div>
+          <div><dt>Keys</dt><dd id="key-count">0</dd></div>
         </dl>
       </div>
     </div>
   </section>
 
-  <section id="notes" class="notes" aria-labelledby="notes-title">
-    <header class="sec-head" data-reveal>
-      <p class="sec-no mono">§3</p>
-      <h2 id="notes-title">Working notes</h2>
-    </header>
-    <ol class="note-list">
-      <li data-reveal><span class="mono">i.</span><p>If it can be one HTML file, it is one HTML file. Anyone can open it, and in five years it still opens.</p></li>
-      <li data-reveal><span class="mono">ii.</span><p>Seed everything. A result I can't rerun is an anecdote.</p></li>
-      <li data-reveal><span class="mono">iii.</span><p>Every number on a page should come from the code that drew it. KeyPrint's worked examples are the detectors' real output.</p></li>
-      <li data-reveal><span class="mono">iv.</span><p>Build for the person who's lost at 9 AM with a lecture in five minutes. Explain it to them in one line.</p></li>
-    </ol>
+  <section class="about container" id="notes" aria-labelledby="about-title">
+    <h2 id="about-title">About me</h2>
+    <div class="about-copy">
+      <p>I’m a B.Sc. (Hons.) Mathematics student at Deen Dayal Upadhyaya College, University of Delhi. I’m interested in what happens when you give someone a model they can manipulate for themselves.</p>
+      <p>For me, that can mean letting someone walk through a campus before they arrive or setting up an experiment they can rerun with the same inputs. I like building small tools people can try right away.</p>
+    </div>
   </section>
 
-  <section id="contact" class="contact" aria-labelledby="contact-title">
-    <p class="sec-no mono" data-reveal>§4 &nbsp;Q.E.D.</p>
-    <h2 id="contact-title" class="contact-title" data-reveal>Need a maths person<br>who <span class="accent">ships?</span></h2>
-    <p class="contact-sub" data-reveal>Hackathon teams, research ideas, odd problems that need a model and a working page. Message me.</p>
-    <ul class="links" data-reveal>
-      <li><a class="magnet" href="https://github.com/iamgokuld" data-cursor="github">GitHub <span aria-hidden="true">↗</span></a></li>
-      <li><a class="magnet" href="https://www.instagram.com/iamgokuld/" data-cursor="instagram">Instagram <span aria-hidden="true">↗</span></a></li>
-    </ul>
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="container contact-inner">
+      <div>
+        <h2 id="contact-title">Let’s work together.</h2>
+        <p>Reach out about a hackathon, a research idea, or a tool you’re building.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="button button-light" href="https://www.instagram.com/iamgokuld/">Message on Instagram <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/iamgokuld">GitHub profile <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer class="foot mono">
-  <span>Gokul. D</span>
-  <span>set in Archivo &amp; IBM Plex Mono, plotted by hand</span>
-  <a href="#top" data-cursor="top">back to y = 0 ↑</a>
+<footer class="container site-footer">
+  <span>Gokul D · New Delhi</span>
+  <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
 </footer>
 </body>
 </html>
