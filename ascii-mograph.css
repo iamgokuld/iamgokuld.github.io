@@ -243,6 +243,20 @@ body.in-work .work-filters {
   max-height: 61vh;
 }
 #top .ascii-media { width: 60vw; margin-left: -5vw; margin-top: 7vh; }
+.ascii-eye-stage {
+  position: relative;
+  width: 56vw;
+  aspect-ratio: 1.68;
+  max-height: 64vh;
+  margin-left: -3vw;
+  margin-top: 6vh;
+  flex: none;
+}
+.ascii-eye-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .ascii-source { opacity: 0; }
 .ascii-media-bar, .ascii-media-badge { position: absolute; right: 5%; }
 .ascii-media-bar { top: 102%; justify-content: space-between; left: 7%; }
@@ -307,7 +321,7 @@ button:disabled { opacity: .5; cursor: default; }
     scrollbar-width: thin;
     padding-block: 1rem !important;
   }
-  .scene .composition :is(.copy,.ascii-media,.scope) { margin-block: 0; }
+  .scene .composition :is(.copy,.ascii-media,.ascii-eye-stage,.scope) { margin-block: 0; }
   .cam-brand-tag { display: none; }
   .lead-copy { margin-top: .8em; }
   .action-row, .spec-grid { margin-top: 1.2em; }

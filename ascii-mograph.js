@@ -116,7 +116,104 @@ function runLoader() {
   requestAnimationFrame(frame);
 }
 
-// ---------- 2. Continuous Daylight Parallax ASCII Background ----------
+// ---------- 2. Continuous Daylight Parallax ASCII Background (Calm — no cursor ripple) ----------
+const mouse = { x: -9999, y: -9999, active: false };
+const asciiFields = new Set();
+let fieldRaf = 0;
+
+function wakeAsciiFields() {
+  if (reducedMotion.matches || fieldRaf) return;
+  fieldRaf = requestAnimationFrame(stepAsciiFields);
+}
+
+function stepAsciiFields() {
+  fieldRaf = 0;
+  let anyActive = false;
+  for (const field of asciiFields) {
+    if (field.tick()) anyActive = true;
+  }
+  if (anyActive) fieldRaf = requestAnimationFrame(stepAsciiFields);
+}
+
+function attachAsciiDisplacement(el, canvas, getState) {
+  let sx = -9999, sy = -9999, power = 0, dirty = false;
+  const radius = 84;
+  const field = {
+    tick() {
+      const state = getState();
+      if (!state || !state.base) return false;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return false;
+
+      const lx = (mouse.x - rect.left) * (state.cw / rect.width);
+      const ly = (mouse.y - rect.top) * (state.ch / rect.height);
+      const near = mouse.active &&
+        lx > -radius && lx < state.cw + radius &&
+        ly > -radius && ly < state.ch + radius;
+
+      const targetPower = near ? 1 : 0;
+      if (!near && power < 0.015) {
+        if (dirty) {
+          const ctx = canvas.getContext("2d");
+          ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+          ctx.clearRect(0, 0, state.cw, state.ch);
+          ctx.drawImage(state.base, 0, 0, state.cw, state.ch);
+          dirty = false;
+        }
+        power = 0;
+        return false;
+      }
+
+      if (near) {
+        if (power < 0.02) { sx = lx; sy = ly; }
+        else { sx += (lx - sx) * 0.28; sy += (ly - sy) * 0.28; }
+      }
+      power += (targetPower - power) * 0.16;
+
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+      ctx.clearRect(0, 0, state.cw, state.ch);
+      ctx.drawImage(state.base, 0, 0, state.cw, state.ch);
+
+      const pad = radius + 20;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(sx, sy, pad, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.clearRect(sx - pad, sy - pad, pad * 2, pad * 2);
+
+      ctx.font = state.font;
+      ctx.textBaseline = "top";
+      const minX = sx - pad, maxX = sx + pad, minY = sy - pad, maxY = sy + pad;
+      const rSq = radius * radius;
+      const glyphs = state.glyphs;
+      for (let i = 0; i < glyphs.length; i++) {
+        const g = glyphs[i];
+        if (g.x < minX || g.x > maxX || g.y < minY || g.y > maxY) continue;
+        const dx = g.x - sx;
+        const dy = g.y - sy;
+        const dSq = dx * dx + dy * dy;
+        let ox = 0, oy = 0, col = g.c;
+        if (dSq < rSq && dSq > 0.01) {
+          const d = Math.sqrt(dSq);
+          const f = (1 - d / radius);
+          const push = f * f * 18 * power;
+          ox = (dx / d) * push;
+          oy = (dy / d) * push;
+          if (f > 0.45) col = f > 0.7 ? "#ff3b6b" : "#165dff";
+        }
+        ctx.fillStyle = col;
+        ctx.fillText(g.ch, g.x + ox, g.y + oy);
+      }
+      ctx.restore();
+      dirty = true;
+      return true;
+    }
+  };
+  asciiFields.add(field);
+  return field;
+}
+
 function initAsciiBackground(getCamX) {
   const canvas = document.querySelector(".ascii-bg");
   if (!canvas) return () => {};
@@ -124,7 +221,6 @@ function initAsciiBackground(getCamX) {
   const glyphs = ["·", ":", "+", "0", "1", "x", "-", "·", "·", "·"];
   let w = 0, h = 0;
   const step = 34;
-  const pointer = { x: -999, y: -999, active: false };
 
   const resize = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -137,15 +233,20 @@ function initAsciiBackground(getCamX) {
 
   const byteReadout = document.querySelector(".cam-byte");
   window.addEventListener("pointermove", (e) => {
-    pointer.x = e.clientX;
-    pointer.y = e.clientY;
-    pointer.active = true;
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    mouse.active = true;
+    wakeAsciiFields();
     if (byteReadout) {
       const code = 33 + ((Math.floor(e.clientX / 8) + Math.floor(e.clientY / 8)) % 93);
       const ch = String.fromCharCode(code);
       byteReadout.textContent = `CHAR:'${ch}' DEC:${code} HEX:0x${code.toString(16).toUpperCase()}`;
     }
   }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => {
+    mouse.active = false;
+    wakeAsciiFields();
+  });
 
   return function drawBg() {
     ctx.clearRect(0, 0, w, h);
@@ -157,30 +258,181 @@ function initAsciiBackground(getCamX) {
     ctx.font = '500 11px "IBM Plex Mono", monospace';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(75, 98, 125, 0.13)";
 
     for (let r = 0; r < rows; r++) {
       const y = r * step + step * 0.5;
       for (let c = -1; c < cols; c++) {
         const x = c * step + parallax;
-        const dx = pointer.active ? x - pointer.x : 999;
-        const dy = pointer.active ? y - pointer.y : 999;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 135 && !reducedMotion.matches) {
-          const intensity = 1 - dist / 135;
-          const code = 48 + (Math.abs(r * 7 + c * 13 + Math.floor(getCamX() / 22)) % 74);
-          ctx.fillStyle = intensity > 0.55
-            ? `rgba(255, 59, 107, ${(0.35 + intensity * 0.55).toFixed(2)})`
-            : `rgba(22, 93, 255, ${(0.2 + intensity * 0.55).toFixed(2)})`;
-          ctx.fillText(String.fromCharCode(code), x, y);
-        } else {
-          const worldCol = c + columnOffset;
-          const idx = Math.abs(r * 5 + worldCol * 3) % glyphs.length;
-          ctx.fillStyle = "rgba(75, 98, 125, 0.13)";
-          ctx.fillText(glyphs[idx], x, y);
-        }
+        const worldCol = c + columnOffset;
+        const idx = Math.abs(r * 5 + worldCol * 3) % glyphs.length;
+        ctx.fillText(glyphs[idx], x, y);
       }
     }
   };
+}
+
+// ---------- 2b. Hero Interactive Cursor-Tracking Crimson ASCII Eye ----------
+function initAsciiEye() {
+  const canvas = document.querySelector(".ascii-eye-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const ramp = " .,:;+=cox08#@";
+  let cw = 0, ch = 0, dpr = 2;
+  let gazeX = 0, gazeY = 0;
+  let nextBlink = performance.now() + 3400;
+  let blinkStart = 0;
+
+  const resize = () => {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    cw = Math.round(rect.width);
+    ch = Math.round(rect.height);
+    dpr = 2;
+    canvas.width = cw * dpr;
+    canvas.height = ch * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  new ResizeObserver(resize).observe(canvas);
+
+  function drawEye(now) {
+    requestAnimationFrame(drawEye);
+    if (!cw || !ch) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.right < -80 || rect.left > innerWidth + 80) return;
+
+    // Smooth 2D cursor gaze tracking across the viewport
+    const cxScreen = rect.left + rect.width * 0.5;
+    const cyScreen = rect.top + rect.height * 0.5;
+    let tx = 0, ty = 0;
+    if (mouse.active) {
+      tx = clamp((mouse.x - cxScreen) / (innerWidth * 0.42), -1, 1);
+      ty = clamp((mouse.y - cyScreen) / (innerHeight * 0.42), -1, 1);
+    } else if (!reducedMotion.matches) {
+      tx = Math.sin(now * 0.0007) * 0.22;
+      ty = Math.cos(now * 0.0005) * 0.12;
+    }
+    gazeX += (tx - gazeX) * 0.12;
+    gazeY += (ty - gazeY) * 0.12;
+
+    // Natural periodic blink
+    let openness = 1;
+    if (!reducedMotion.matches) {
+      if (!blinkStart && now > nextBlink) blinkStart = now;
+      if (blinkStart) {
+        const bt = (now - blinkStart) / 210;
+        if (bt >= 1) {
+          blinkStart = 0;
+          nextBlink = now + 3200 + (now % 2400);
+        } else {
+          openness = Math.max(0.06, Math.abs(1 - bt * 2));
+        }
+      }
+    }
+
+    ctx.clearRect(0, 0, cw, ch);
+    const cols = Math.max(108, Math.floor(cw / 5.4));
+    const cellW = cw / cols;
+    const cellH = cellW * 1.48;
+    const rows = Math.floor(ch / cellH);
+    const cx = cols * 0.5;
+    const cy = rows * 0.5;
+    const rx = cols * 0.43;
+    const ry = rows * 0.36 * openness;
+
+    const irisX = cx + gazeX * rx * 0.34;
+    const irisY = cy + gazeY * (rows * 0.2) * openness;
+    const irisR = Math.min(rx * 0.42, rows * 0.34 * 1.25);
+    const pupilR = irisR * 0.46;
+
+    // Local cursor position for subtle ASCII glyph repulsion when hovering right on the eye
+    const lx = mouse.active ? (mouse.x - rect.left) * (cw / rect.width) : -9999;
+    const ly = mouse.active ? (mouse.y - rect.top) * (ch / rect.height) : -9999;
+
+    ctx.font = `700 ${(cellH * 0.96).toFixed(1)}px "IBM Plex Mono", monospace`;
+    ctx.textBaseline = "top";
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const nx = (c - cx) / rx;
+        const ny = (r - cy) / Math.max(0.5, ry);
+
+        // Subtle vertical crosshair ticks above/below the eye (signature crimson-eye motif)
+        if (Math.abs(c - cx) < 0.7 && Math.abs(r - cy) > ry + 1.2 && Math.abs(r - cy) < rows * 0.46) {
+          const tickCh = (r % 3 === 0) ? "+" : "i";
+          ctx.fillStyle = "rgba(255, 59, 107, 0.5)";
+          ctx.fillText(tickCh, c * cellW, r * cellH);
+          continue;
+        }
+
+        // Almond eye contour: |ny| <= (1 - nx^2)^0.78
+        if (Math.abs(nx) >= 1) continue;
+        const lid = Math.pow(Math.max(0, 1 - nx * nx), 0.78);
+        const absNy = Math.abs(ny);
+
+        let glyph = "";
+        let color = "#0f1d32";
+
+        if (absNy > lid) {
+          // Soft dotted outer eyelid halo
+          const halo = absNy - lid;
+          if (halo < 0.24) {
+            glyph = halo < 0.1 ? ":" : ".";
+            color = "rgba(75, 98, 125, 0.36)";
+          } else continue;
+        } else {
+          // Inside the eye: compute distance to cursor-tracked iris center (aspect-corrected)
+          const idx = c - irisX;
+          const idy = (r - irisY) * (cellH / cellW);
+          const idist = Math.hypot(idx, idy);
+
+          if (idist < pupilR) {
+            // Deep obsidian/cobalt pupil with crisp bright specular catchlight
+            const glint = Math.hypot(idx + pupilR * 0.42, idy + pupilR * 0.38);
+            if (glint < pupilR * 0.28) {
+              glyph = ".";
+              color = "#f6f8fb";
+            } else {
+              glyph = idist < pupilR * 0.65 ? "@" : "#";
+              color = "#0b1424";
+            }
+          } else if (idist < irisR) {
+            // Vivid crimson-coral radial iris with limbal ring & fibrous striations
+            const ring = idist / irisR;
+            const angle = Math.atan2(idy, idx);
+            const fiber = 0.5 + 0.5 * Math.sin(angle * 22 + ring * 6 + now * 0.0014);
+            const limbal = ring > 0.86;
+            const val = limbal ? 0.95 : clamp(0.45 + fiber * 0.45 + (1 - ring) * 0.15, 0, 1);
+            glyph = ramp[Math.floor(val * (ramp.length - 1))];
+            color = limbal ? "#8f112c" : fiber > 0.62 ? "#ff3b6b" : "#cc193f";
+          } else {
+            // 3D-shaded sclera with subtle lid shadow & crisp crimson corner veins
+            const lidShadow = Math.pow(absNy / Math.max(0.05, lid), 2.1);
+            const curveShade = Math.abs(nx) * 0.42 + lidShadow * 0.52;
+            const vein = Math.abs(nx) > 0.62 && Math.sin(r * 1.3 + c * 0.4) > 0.86;
+            const shade = clamp(0.18 + curveShade * 0.72, 0.12, 0.94);
+            glyph = ramp[Math.floor(shade * (ramp.length - 1))];
+            color = vein ? "rgba(255, 59, 107, 0.62)" : shade > 0.62 ? "#1e334d" : "#56708f";
+          }
+        }
+
+        if (!glyph || glyph === " ") continue;
+        let px = c * cellW, py = r * cellH;
+        const mdx = px - lx, mdy = py - ly;
+        const mdSq = mdx * mdx + mdy * mdy;
+        if (mdSq < 5625 && mdSq > 0.1 && !reducedMotion.matches) {
+          const md = Math.sqrt(mdSq);
+          const push = (1 - md / 75) * (1 - md / 75) * 10;
+          px += (mdx / md) * push;
+          py += (mdy / md) * push;
+        }
+        ctx.fillStyle = color;
+        ctx.fillText(glyph, px, py);
+      }
+    }
+  }
+  requestAnimationFrame(drawEye);
 }
 
 // ---------- 3. Ultra-Detailed High-Density Image-to-ASCII Renderer ----------
@@ -195,6 +447,8 @@ function initAsciiMedia() {
     if (!img || !canvas) return;
     const ctx = canvas.getContext("2d");
     const campus = img.src.endsWith("dduc-campus-3d.jpg");
+    let fieldState = null;
+    attachAsciiDisplacement(frame, canvas, () => fieldState);
 
     const render = () => {
       if (!img.complete || !img.naturalWidth) return;
@@ -203,7 +457,7 @@ function initAsciiMedia() {
       const dpr = 2.5;
       canvas.width = Math.round(cw * dpr);
       canvas.height = Math.round(ch * dpr);
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const cols = Math.max(240, Math.ceil(cw / 2.35));
       const charW = cw / cols, charH = charW * 1.42;
       const rows = Math.ceil(ch / charH);
@@ -223,16 +477,17 @@ function initAsciiMedia() {
       octx.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
       const data = octx.getImageData(0, 0, cols, rows).data;
 
-      ctx.font = `700 ${charW * 1.82}px "IBM Plex Mono", monospace`;
+      const font = `700 ${charW * 1.82}px "IBM Plex Mono", monospace`;
+      ctx.font = font;
       ctx.textBaseline = "top";
 
       const maxIdx = ASCII_RAMP_LIGHT.length - 1;
+      const glyphs = [];
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const i = (r * cols + c) * 4;
           const R = data[i], G = data[i + 1], B = data[i + 2];
           const lum = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
-          // Scatter the outer glyphs into the paper, clearing sky and lawn in the orbit view.
           const x = c / cols, y = r / rows;
           const noise = ((c * 137 + r * 71 + c * r * 13) % 257) / 257;
           const edge = Math.min(x, 1 - x, y, 1 - y);
@@ -241,10 +496,18 @@ function initAsciiMedia() {
           const chOut = ASCII_RAMP_LIGHT[Math.floor(lum * maxIdx)];
           if (chOut === " ") continue;
           const tone = campus ? .64 : .67;
-          ctx.fillStyle = 'rgb(' + [R,G,B].map(v => Math.round(v * tone)).join(',') + ')';
-          ctx.fillText(chOut, c * charW, r * charH);
+          const colStr = 'rgb(' + [R,G,B].map(v => Math.round(v * tone)).join(',') + ')';
+          const gx = c * charW, gy = r * charH;
+          ctx.fillStyle = colStr;
+          ctx.fillText(chOut, gx, gy);
+          glyphs.push({ x: gx, y: gy, ch: chOut, c: colStr });
         }
       }
+      const base = document.createElement("canvas");
+      base.width = canvas.width;
+      base.height = canvas.height;
+      base.getContext("2d").drawImage(canvas, 0, 0);
+      fieldState = { base, glyphs, cw, ch, dpr, font };
     };
 
     img.addEventListener("load", render);
@@ -337,6 +600,7 @@ function renderAsciiHeading(el) {
   preview.font = ctx.font;
   preview.textBaseline = ctx.textBaseline;
   preview.fillStyle = "#165dff";
+  const glyphs = [];
   for (let r = 0; r < rows; r++) {
     const sy = Math.min(ch - 1, Math.floor((r + 0.5) * cellH));
     for (let c = 0; c < cols; c++) {
@@ -345,11 +609,23 @@ function renderAsciiHeading(el) {
       if (alpha < 36) continue;
 
       const glyph = glyphStr[(r * 13 + c * 7) % glyphStr.length];
-      ctx.fillStyle = text.endsWith(".") && c * cellW > periodX && r * cellH > periodY
+      const colStr = text.endsWith(".") && c * cellW > periodX && r * cellH > periodY
         ? "#ff3b6b" : alpha < 175 || el.id === "work-title" ? "#165dff" : "#0f1d32";
-      preview.fillText(GLYPH_POOL[(r * 11 + c * 5) % GLYPH_POOL.length], c * cellW, r * cellH);
-      ctx.fillText(glyph, c * cellW, r * cellH);
+      const gx = c * cellW, gy = r * cellH;
+      ctx.fillStyle = colStr;
+      preview.fillText(GLYPH_POOL[(r * 11 + c * 5) % GLYPH_POOL.length], gx, gy);
+      ctx.fillText(glyph, gx, gy);
+      glyphs.push({ x: gx, y: gy, ch: glyph, c: colStr });
     }
+  }
+  const base = document.createElement("canvas");
+  base.width = canvas.width;
+  base.height = canvas.height;
+  base.getContext("2d").drawImage(canvas, 0, 0);
+  el._asciiFieldState = { base, glyphs, cw, ch, dpr, font: ctx.font };
+  if (!el._asciiDisplacementBound) {
+    el._asciiDisplacementBound = true;
+    attachAsciiDisplacement(el, canvas, () => el._asciiFieldState);
   }
 }
 
@@ -589,6 +865,7 @@ function initHorizontalCamera() {
 
 populateByteStrips();
 runLoader();
+initAsciiEye();
 initAsciiMedia();
 initAsciiHeadings();
 initHorizontalCamera();
