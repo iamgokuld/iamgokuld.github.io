@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Gokul D builds interactive web projects, from a 3D campus to a virtual lab and a typing experiment.">
-  <meta name="theme-color" content="#eef3f8">
+  <meta name="theme-color" content="#f6f8fb">
   <meta property="og:title" content="Gokul D — Interactive web projects">
   <meta property="og:description" content="Explore a 3D campus, try a keystroke experiment, and run a virtual lab.">
   <meta property="og:image" content="https://iamgokuld.github.io/assets/dduc-campus-3d.jpg">
@@ -12,61 +12,230 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="portfolio.css?v=motion-1">
-  <link rel="stylesheet" href="homepage-refinement.css">
-  <script src="rhythm.js" defer></script>
-  <script src="portfolio.js" defer></script>
-  <script type="module" src="portfolio-motion.js?v=motion-1"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ascii-mograph.css?v=5">
+  <script src="rhythm.js?v=5" defer></script>
+  <script type="module" src="ascii-mograph.js?v=5"></script>
 </head>
-<body id="top">
+<body>
 <a class="skip-link" href="#work">Skip to projects</a>
-<div class="motion-cursor" aria-hidden="true" hidden></div>
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="wordmark" href="#top" aria-label="Gokul D, back to top"><span class="brand-mark">g.</span> Gokul D</a>
-    <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#rhythm">Try a demo</a><a href="#about">About</a></nav>
-    <a class="header-contact" href="#contact">Get in touch</a>
+
+<div class="ascii-loader" data-loader-title="GOKUL D." aria-hidden="true">
+  <canvas></canvas>
+  <button type="button" class="loader-skip">[SKIP_BOOT 0x1B]</button>
+</div>
+
+<canvas class="ascii-bg" data-depth=".18" aria-hidden="true"></canvas>
+
+<header class="cam-header">
+  <a class="cam-brand" href="#top" aria-label="Gokul D, back to start"><span class="cam-brand-tag">g.0x67</span> Gokul D</a>
+  <nav class="cam-nav" aria-label="Main navigation">
+    <a href="#work">[01] Projects</a>
+    <a href="#rhythm">[02] Try a demo</a>
+    <a href="#about">[03] About</a>
+  </nav>
+  <div class="cam-meta">
+    <span class="cam-byte" aria-hidden="true">CHAR:'G' DEC:71 HEX:0x47</span>
+    <a class="cam-cta" href="#contact">Get in touch</a>
   </div>
-  <svg class="scroll-progress" viewBox="0 0 1000 6" preserveAspectRatio="none" aria-hidden="true" focusable="false" hidden>
-    <defs>
-      <clipPath id="scroll-progress-clip">
-        <rect class="scroll-progress-window" y="-2" width="0" height="10"/>
-      </clipPath>
-    </defs>
-    <path d="M0 5H728L742 1H1000" vector-effect="non-scaling-stroke"/>
-    <path class="scroll-progress-fill" d="M0 5H728L742 1H1000" clip-path="url(#scroll-progress-clip)" vector-effect="non-scaling-stroke"/>
-  </svg>
 </header>
-<main>
-  <section class="hero container" aria-labelledby="page-title">
-    <div class="hero-copy">
-      <p class="eyebrow">Independent work / New Delhi</p>
-      <h1 id="page-title">Gokul<span class="hero-period">.</span><br>D</h1>
-      <p class="hero-lead">I build things you can explore, experiment with, and understand by doing.</p>
-      <div class="hero-actions"><a class="motion-magnet" href="#work"><span class="button button-primary">Explore my work</span></a><a class="text-link" href="https://github.com/iamgokuld">Visit GitHub <span aria-hidden="true">↗</span></a></div>
-      <p class="hero-note">Based in New Delhi <span aria-hidden="true">/</span> Studying mathematics at the University of Delhi</p>
-    </div>
-    <a class="hero-feature" href="https://iamgokuld.github.io/dduc-campus-3d/" aria-label="Explore DDUC Campus 3D live">
-      <div class="feature-image"><img src="assets/dduc-campus-3d.jpg" alt="Aerial view of the interactive DDUC campus model" width="1440" height="950" fetchpriority="high"><span class="feature-badge">Featured project <span aria-hidden="true">✳</span></span></div>
-      <div class="feature-caption"><div><span>Explore the campus in 3D</span><strong>DDUC Campus 3D</strong></div><span class="feature-icon" aria-hidden="true">↗</span></div>
-    </a>
-  </section>
-  <section class="work container" id="work" aria-labelledby="work-title">
-    <div class="section-intro"><div><p class="eyebrow">A selection of things I’ve made</p><h2 id="work-title">Selected work.</h2></div><p>A collection of interactive spaces, tools, and experiments. Pick one and take a closer look.</p></div>
-    <div class="filters" role="group" aria-label="Filter projects" hidden><button type="button" aria-pressed="true" data-filter="all">All projects</button><button type="button" aria-pressed="false" data-filter="interactive">Interactive</button><button type="button" aria-pressed="false" data-filter="experiments">Experiments</button></div>
-    <p class="sr-only" id="filter-status" aria-live="polite"></p>
-    <div class="project-grid">
-      <article class="project" data-category="interactive"><a class="project-media" href="https://iamgokuld.github.io/dduc-campus-3d/" tabindex="-1" aria-hidden="true"><img src="assets/dduc-campus-floors.webp" alt="" width="1120" height="630" loading="lazy"></a><div class="project-body"><p class="project-type">3D visualization <span>Interactive</span></p><h3>DDUC Campus 3D</h3><p>Explore my college from above, walk its roads at street level, or pull apart the academic block floor by floor.</p><div class="project-actions"><a class="project-main-link" href="https://iamgokuld.github.io/dduc-campus-3d/">Explore project <span aria-hidden="true">↗</span></a><a href="showcases/dduc-campus-3d/">The story</a><a href="https://github.com/iamgokuld/dduc-campus-3d">Source</a></div></div></article>
-      <article class="project" data-category="experiments"><a class="project-media" href="https://iamgokuld.github.io/keyprint/" tabindex="-1" aria-hidden="true"><img src="assets/keyprint.jpg" alt="" width="1440" height="950" loading="lazy"></a><div class="project-body"><p class="project-type">Keystroke dynamics <span>Experiment</span></p><h3>KeyPrint</h3><p>Can your typing rhythm help distinguish you from someone else? Explore a browser experiment built around key hold times and the gaps between presses.</p><div class="project-actions"><a class="project-main-link" href="https://iamgokuld.github.io/keyprint/">Try KeyPrint <span aria-hidden="true">↗</span></a><a href="showcases/keyprint/">The story</a><a href="https://github.com/iamgokuld/keyprint">Source</a></div></div></article>
-      <article class="project" data-category="experiments"><a class="project-media" href="https://iamgokuld.github.io/open-simulation-bench/" tabindex="-1" aria-hidden="true"><img src="assets/open-simulation-bench.jpg" alt="" width="1128" height="722" loading="lazy"></a><div class="project-body"><p class="project-type">Scientific simulation <span>Experiment</span></p><h3>Open Simulation Bench</h3><p>Cast a starch film or cool a cup of tea. Compare predictions with simulated measurements and replay a trial with the same seed.</p><div class="project-actions"><a class="project-main-link" href="https://iamgokuld.github.io/open-simulation-bench/">Open the lab <span aria-hidden="true">↗</span></a><a href="showcases/open-simulation-bench/">The story</a><a href="https://github.com/iamgokuld/open-simulation-bench">Source</a></div></div></article>
-      <article class="project" data-category="interactive"><div class="project-media ticket-image"><div class="ticket"><span>PEHLE AAP / CANTEEN</span><strong>A-07</strong><span>Ready for pickup</span></div></div><div class="project-body"><p class="project-type">Campus tools <span>Interactive</span></p><h3>Pehle Aap</h3><p>A canteen ordering app that replaces the queue with a pickup token. Students order and pay by UPI, and kitchen staff update order status in real time.</p><div class="project-actions"><span class="project-meta">Supabase Postgres · Realtime</span></div></div></article>
-    </div>
-  </section>
-  <section class="demo container" id="rhythm" aria-labelledby="rhythm-title"><div class="demo-panel"><div class="demo-intro"><p class="eyebrow">A little experiment</p><h2 id="rhythm-title">Your fingers have a rhythm.</h2><p>Try typing a few words and watch the timing of your keystrokes take shape. Your text and timing stay in this tab.</p><div class="demo-controls" hidden><label for="rhythm-input">Type a few words</label><div class="input-row"><input id="rhythm-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="140" placeholder="the quick brown fox" aria-describedby="rhythm-note"><button type="button" id="rhythm-reset" disabled>Reset</button></div><p id="rhythm-note">On-screen keyboards may report only the gaps.</p></div><a class="demo-link" href="https://iamgokuld.github.io/keyprint/">Explore the full KeyPrint experiment <span aria-hidden="true">↗</span></a></div><div class="scope" hidden><ul class="scope-legend"><li><span class="legend-hold"></span>Key hold</li><li><span class="legend-gap"></span>Gap between keys</li></ul><div class="scope-plot" aria-hidden="true"></div><dl class="scope-stats"><div><dt>Mean hold</dt><dd id="mean-hold">—</dd></div><div><dt>Mean gap</dt><dd id="mean-gap">—</dd></div><div><dt>Keys</dt><dd id="key-count">0</dd></div></dl></div></div></section>
-  <section class="about container" id="about" aria-labelledby="about-title"><div><p class="eyebrow">A bit about me</p><h2 id="about-title">Making ideas something you can experience.</h2></div><div class="about-copy"><p>I’m a B.Sc. (Hons.) Mathematics student at Deen Dayal Upadhyaya College, University of Delhi. I’m interested in what happens when you give someone a model they can manipulate for themselves.</p><p>That can mean walking through a campus before you arrive, or setting up an experiment you can rerun with the same inputs. I like building small tools people can try right away.</p><a class="text-link" href="https://github.com/iamgokuld">More on GitHub <span aria-hidden="true">↗</span></a></div></section>
-  <section class="contact" id="contact" aria-labelledby="contact-title"><div class="container contact-inner"><div><p class="eyebrow">Have an idea?</p><h2 id="contact-title">Let’s make something worth exploring.</h2><p>Reach out about an opportunity, a research idea, or a tool you’re building.</p></div><div class="contact-actions"><a class="motion-magnet" href="https://www.instagram.com/iamgokuld/"><span class="button button-light">Message me on Instagram</span></a><a href="https://github.com/iamgokuld">Find me on GitHub <span aria-hidden="true">↗</span></a></div></div></section>
-</main>
-<footer class="container site-footer"><span>Gokul D · New Delhi</span><a href="#top">Back to top ↑</a></footer>
+
+<div class="work-filters" role="group" aria-label="Filter projects">
+  <span class="work-filters-label">Projects</span>
+  <div class="filter-bar">
+    <button type="button" aria-pressed="true" data-filter="all">All</button>
+    <button type="button" aria-pressed="false" data-filter="interactive">Interactive</button>
+    <button type="button" aria-pressed="false" data-filter="experiments">Experiments</button>
+  </div>
+  <p class="sr-only" id="filter-status" aria-live="polite"></p>
+</div>
+
+<div class="cam-viewport">
+  <main class="cam-track">
+    <section class="scene scene--wide" id="top" data-label="01:HERO" aria-labelledby="page-title">
+      <div class="composition">
+        <div class="copy" data-depth="-.035">
+          <p class="scene-tag">[FRAME 01 / 08] <span>ASCII_TRACK::START</span></p>
+          <h1 id="page-title" class="display-title" data-ascii="Gokul D.">Gokul D<span class="accent">.</span></h1>
+          <p class="ascii-bytes-strip" data-bytes="GOKUL D." aria-hidden="true"></p>
+          <p class="lead-copy">I study mathematics at the University of Delhi and build things you can explore, experiment with, and understand by doing.</p>
+          <div class="action-row">
+            <a class="ascii-btn" href="#work">Explore my work</a>
+            <a class="ascii-link" href="https://github.com/iamgokuld">Visit GitHub ↗</a>
+          </div>
+        </div>
+        <a class="ascii-media ascii-media--tall" href="https://iamgokuld.github.io/dduc-campus-3d/" aria-label="Explore DDUC Campus 3D live" data-depth=".075">
+          <img class="ascii-source" src="assets/dduc-campus-3d.jpg" alt="Aerial view of the interactive DDUC campus model" width="1440" height="950" fetchpriority="high">
+          <canvas class="ascii-canvas" aria-hidden="true"></canvas>
+          <span class="ascii-media-badge">[LIVE_IN_BROWSER]</span>
+          <div class="ascii-media-bar">
+            <strong>DDUC Campus 3D</strong>
+            <span>Explore in 3D ↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="scene" id="work" data-category="interactive" data-nav="work" data-label="02:DDUC_3D" aria-labelledby="p1-title">
+      <div class="composition">
+        <a class="ascii-media" href="https://iamgokuld.github.io/dduc-campus-3d/" tabindex="-1" aria-hidden="true" data-depth=".075">
+          <img class="ascii-source" src="assets/dduc-campus-floors.webp" alt="" width="1120" height="630">
+          <canvas class="ascii-canvas" aria-hidden="true"></canvas>
+          <div class="ascii-media-bar"><span>ASCII_RENDER::THREE.JS</span><span>0x01</span></div>
+        </a>
+        <div class="copy" data-depth="-.035">
+          <p class="scene-tag">[PROJECT 01] <span>3D visualization / Interactive</span></p>
+          <h3 id="p1-title" class="section-title" data-ascii="DDUC Campus 3D">DDUC Campus 3D</h3>
+          <p class="ascii-bytes-strip" data-bytes="DDUC CAMPUS 3D" aria-hidden="true"></p>
+          <p class="lead-copy">Explore my college from above, walk its roads at street level, or pull apart the academic block floor by floor.</p>
+          <div class="action-row">
+            <a class="ascii-btn" href="https://iamgokuld.github.io/dduc-campus-3d/">Explore project ↗</a>
+            <a class="ascii-link" href="showcases/dduc-campus-3d/">The story</a>
+            <a class="ascii-link" href="https://github.com/iamgokuld/dduc-campus-3d">Source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" data-category="experiments" data-nav="work" data-label="03:KEYPRINT" aria-labelledby="p2-title">
+      <div class="composition">
+        <div class="copy" data-depth="-.035">
+          <p class="scene-tag">[PROJECT 02] <span>Keystroke dynamics / Experiment</span></p>
+          <h3 id="p2-title" class="section-title" data-ascii="KeyPrint">KeyPrint</h3>
+          <p class="ascii-bytes-strip" data-bytes="KEYPRINT" aria-hidden="true"></p>
+          <p class="lead-copy">Can your typing rhythm help distinguish you from someone else? Explore a browser experiment built around key hold times and the gaps between presses.</p>
+          <div class="action-row">
+            <a class="ascii-btn" href="https://iamgokuld.github.io/keyprint/">Try KeyPrint ↗</a>
+            <a class="ascii-link" href="showcases/keyprint/">The story</a>
+            <a class="ascii-link" href="https://github.com/iamgokuld/keyprint">Source</a>
+          </div>
+        </div>
+        <a class="ascii-media" href="https://iamgokuld.github.io/keyprint/" tabindex="-1" aria-hidden="true" data-depth=".075">
+          <img class="ascii-source" src="assets/keyprint-card.jpg" alt="" width="1094" height="720">
+          <canvas class="ascii-canvas" aria-hidden="true"></canvas>
+          <div class="ascii-media-bar"><span>ASCII_RENDER::BIOMETRICS</span><span>0x02</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="scene" data-category="experiments" data-nav="work" data-label="04:SIM_BENCH" aria-labelledby="p3-title">
+      <div class="composition">
+        <a class="ascii-media" href="https://iamgokuld.github.io/open-simulation-bench/" tabindex="-1" aria-hidden="true" data-depth=".075">
+          <img class="ascii-source" src="assets/open-simulation-bench.jpg" alt="" width="1128" height="722">
+          <canvas class="ascii-canvas" aria-hidden="true"></canvas>
+          <div class="ascii-media-bar"><span>ASCII_RENDER::SEED_116722</span><span>0x03</span></div>
+        </a>
+        <div class="copy" data-depth="-.035">
+          <p class="scene-tag">[PROJECT 03] <span>Scientific simulation / Experiment</span></p>
+          <h3 id="p3-title" class="section-title" data-ascii="Open Simulation Bench">Open Simulation Bench</h3>
+          <p class="ascii-bytes-strip" data-bytes="SIMULATION" aria-hidden="true"></p>
+          <p class="lead-copy">Cast a starch film or cool a cup of tea. Compare predictions with simulated measurements and replay a trial with the same seed.</p>
+          <div class="action-row">
+            <a class="ascii-btn" href="https://iamgokuld.github.io/open-simulation-bench/">Open the lab ↗</a>
+            <a class="ascii-link" href="showcases/open-simulation-bench/">The story</a>
+            <a class="ascii-link" href="https://github.com/iamgokuld/open-simulation-bench">Source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" data-category="interactive" data-nav="work" data-label="05:PEHLE_AAP" aria-labelledby="p4-title">
+      <div class="composition">
+        <div class="copy" data-depth="-.035">
+          <p class="scene-tag">[PROJECT 04] <span>Campus tools / Interactive</span></p>
+          <h3 id="p4-title" class="section-title" data-ascii="Pehle Aap">Pehle Aap</h3>
+          <p class="ascii-bytes-strip" data-bytes="PEHLE AAP" aria-hidden="true"></p>
+          <p class="lead-copy">A canteen ordering app that replaces the queue with a pickup token. Students order and pay by UPI, and kitchen staff update order status in real time.</p>
+          <div class="action-row">
+            <span class="scene-tag" style="margin:0">[STACK] <span>Supabase Postgres · Realtime</span></span>
+          </div>
+        </div>
+        <div class="ascii-media" aria-hidden="true" data-depth=".075">
+          <div class="ascii-ticket">╔══════════════════════════════╗
+║   CAMPUS CANTEEN // TOKEN    ║
+╟──────────────────────────────╢
+║                              ║
+║         <em>PEHLE AAP</em>            ║
+║       ORDER #0x2A [42]       ║
+║                              ║
+╟──────────────────────────────╢
+║  STATUS: READY_FOR_PICKUP    ║
+║  PAY: UPI  //  SYNC: LIVE    ║
+╚══════════════════════════════╝</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--wide" id="rhythm" data-nav="rhythm" data-label="06:RHYTHM_DEMO" aria-labelledby="rhythm-title">
+      <div class="composition">
+        <div class="copy" data-depth="-.035">
+          <p class="scene-tag">[FRAME 06 / 08] <span>LIVE_INPUT::KEYSTROKE_SCOPE</span></p>
+          <h2 id="rhythm-title" class="section-title" data-ascii="Your fingers have a rhythm.">Your fingers have a rhythm.</h2>
+          <p class="lead-copy">Try typing a few words and watch the timing of your keystrokes take shape. Your text and timing stay in this tab.</p>
+          <div class="demo-controls" hidden>
+            <label for="rhythm-input">&gt; TYPE_A_FEW_WORDS:</label>
+            <div class="input-row">
+              <input id="rhythm-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="140" aria-describedby="rhythm-note">
+              <button type="button" id="rhythm-reset" disabled>[Reset]</button>
+            </div>
+            <p id="rhythm-note">On-screen keyboards may report only the gaps.</p>
+          </div>
+          <div class="action-row">
+            <a class="ascii-link" href="https://iamgokuld.github.io/keyprint/">Explore the full KeyPrint experiment ↗</a>
+          </div>
+        </div>
+        <div class="scope" hidden data-depth=".075">
+          <ul class="scope-legend">
+            <li><span class="legend-hold"></span>Key hold</li>
+            <li><span class="legend-gap"></span>Gap between keys</li>
+          </ul>
+          <div class="scope-plot" aria-hidden="true"></div>
+          <dl class="scope-stats">
+            <div><dt>MEAN_HOLD</dt><dd id="mean-hold">—</dd></div>
+            <div><dt>MEAN_GAP</dt><dd id="mean-gap">—</dd></div>
+            <div><dt>KEYS</dt><dd id="key-count">0</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--compact" id="about" data-nav="about" data-label="07:ABOUT" aria-labelledby="about-title">
+      <div class="copy" data-depth="-.035">
+        <p class="scene-tag">[FRAME 07 / 08] <span>BIO::MATHEMATICS_DU</span></p>
+        <h2 id="about-title" class="section-title" data-ascii="Making ideas something you can experience.">Making ideas something you can experience.</h2>
+        <p class="lead-copy">I’m a B.Sc. (Hons.) Mathematics student at Deen Dayal Upadhyaya College, University of Delhi. I’m interested in what happens when you give someone a model they can manipulate for themselves.</p>
+        <p class="lead-copy">That can mean walking through a campus before you arrive, or setting up an experiment you can rerun with the same inputs. I like building small tools people can try right away.</p>
+        <div class="action-row">
+          <a class="ascii-link" href="https://github.com/iamgokuld">More on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--compact" id="contact" data-nav="contact" data-label="08:CONTACT" aria-labelledby="contact-title">
+      <div class="copy" data-depth="-.035">
+        <p class="scene-tag">[FRAME 08 / 08] <span>EOF::0x04 // NEW_DELHI</span></p>
+        <h2 id="contact-title" class="section-title" data-ascii="Let’s make something worth exploring.">Let’s make something worth exploring.</h2>
+        <p class="lead-copy">Reach out about an opportunity, a research idea, or a tool you’re building.</p>
+        <div class="action-row">
+          <a class="ascii-btn" href="https://www.instagram.com/iamgokuld/">Message me on Instagram</a>
+          <a class="ascii-btn ascii-btn--ghost" href="https://github.com/iamgokuld">Find me on GitHub ↗</a>
+          <a class="ascii-link" href="#top">← Rewind to start</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="cam-hud" aria-label="Camera timeline">
+  <div class="hud-scrubber" role="slider" tabindex="0" aria-label="Camera position" aria-valuenow="0" title="Click or drag to pan horizontally">
+    <span class="hud-bar" aria-hidden="true"></span>
+    <span class="hud-pct">0%</span>
+  </div>
+  <div class="hud-coords">
+    <span>X:<strong class="hud-x">0000</strong></span>
+    <span>SCENE:<strong class="hud-scene">01:HERO</strong></span>
+  </div>
+  <span class="hud-hint">SCROLL / <kbd>←</kbd> <kbd>→</kbd></span>
+</footer>
 </body>
 </html>

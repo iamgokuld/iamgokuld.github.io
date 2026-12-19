@@ -1,85 +1,125 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A virtual lab that sets model predictions against simulated instrument readings. Every run is seeded, so any result can be repeated.">
-<meta name="theme-color" content="#f2eee4">
-<title>Open Simulation Bench · Gokul D</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../home.css">
-<script src="../../home.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A virtual lab that sets model predictions against simulated instrument readings. Every run is seeded, so any result can be repeated.">
+  <meta name="theme-color" content="#f6f8fb">
+  <title>Open Simulation Bench · Gokul D</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../ascii-mograph.css?v=5">
+  <script type="module" src="../../ascii-mograph.js?v=5"></script>
 </head>
-<body class="sheet">
-<a class="skip" href="#content">Skip to content</a>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
 
-<div class="cursor is-off" aria-hidden="true">
-  <span class="hair hair-x"></span><span class="hair hair-y"></span>
-  <span class="ring"><span class="ring-label"></span></span>
-  <span class="dot"></span>
+<div class="ascii-loader" data-loader-title="SIMULATION BENCH" aria-hidden="true">
+  <canvas></canvas>
+  <button type="button" class="loader-skip">[SKIP_BOOT 0x1B]</button>
 </div>
-<figure class="preview" aria-hidden="true"><img alt="" src="../../assets/open-simulation-bench.jpg"></figure>
 
-<svg class="curve" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true">
-  <path class="curve-axis" d="M30 0V1000"/>
-  <path class="curve-line" d="M30 0 C 55 60, 55 140, 30 200 S 5 340, 30 400 S 55 540, 30 600 S 5 740, 30 800 S 55 940, 30 1000"/>
-</svg>
-<p class="curve-label mono" aria-hidden="true">f(scroll) = <span class="js-p">0.00</span></p>
+<canvas class="ascii-bg" data-depth=".18" aria-hidden="true"></canvas>
 
-<header class="bar">
-  <a class="mark mono" href="../../" data-cursor="home">gokul.d</a>
-  <p class="readout mono" aria-hidden="true">x <span class="js-x">0000</span> &nbsp;y <span class="js-y">0000</span></p>
-  <nav aria-label="Project">
-    <a href="../../#projects" data-cursor="§1">← All work</a>
-    <a href="../dduc-campus-3d/" data-cursor="01">Next: DDUC Campus 3D</a>
+<header class="cam-header">
+  <a class="cam-brand" href="../../" aria-label="Back to Gokul D portfolio"><span class="cam-brand-tag">g.0x67</span> ← All work</a>
+  <nav class="cam-nav" aria-label="Project sections">
+    <a href="#top">[01] Overview</a>
+    <a href="#does">[02] Experiments</a>
+    <a href="#run">[03] Run Order</a>
+    <a href="#next">[04] Next</a>
   </nav>
+  <div class="cam-meta">
+    <span class="cam-byte" aria-hidden="true">CHAR:'O' DEC:79 HEX:0x4F</span>
+    <a class="cam-cta" href="https://iamgokuld.github.io/open-simulation-bench/">Open live ↗</a>
+  </div>
 </header>
 
-<main id="content" tabindex="-1">
-  <section class="p-hero" aria-labelledby="p-title">
-    <p class="banner mono">==== gokul.d ==== project 03</p>
-    <h1 id="p-title" class="name p-title" aria-label="Open Simulation Bench"><span class="name-row" data-morph>Open</span><span class="name-row" data-morph>Simulation Bench</span></h1>
-    <p class="p-line" data-reveal>A lab where every result can be run again.</p>
-    <a class="project-link-label mono" href="../../open-simulation-bench/" data-cursor="open">Open live site <span aria-hidden="true">→</span></a>
-    <dl class="spec mono" data-reveal>
-      <div><dt>format</dt><dd>one HTML file, no build step</dd></div>
-      <div><dt>default seed</dt><dd>116722</dd></div>
-      <div><dt>licence</dt><dd>MIT</dd></div>
-    </dl>
-  </section>
+<div class="cam-viewport">
+  <main class="cam-track">
+    <section class="scene scene--wide" id="top" data-nav="top" data-label="01:SIM_BENCH" aria-labelledby="p-title">
+      <div class="composition">
+        <div class="copy" data-depth="-.035">
+          <p class="scene-tag">[PROJECT 03] <span>STORY::OPEN_SIMULATION_BENCH</span></p>
+          <h1 id="p-title" class="display-title" data-ascii="Open Simulation Bench">Open Simulation Bench</h1>
+          <p class="ascii-bytes-strip" data-bytes="SIMULATION" aria-hidden="true"></p>
+          <p class="lead-copy">A lab where every result can be run again.</p>
+          <div class="action-row">
+            <a class="ascii-btn" href="https://iamgokuld.github.io/open-simulation-bench/">Open live site ↗</a>
+            <a class="ascii-link" href="https://github.com/iamgokuld/open-simulation-bench">Source on GitHub</a>
+          </div>
+          <dl class="spec-grid">
+            <div class="spec-item"><dt>FORMAT</dt><dd>One HTML file, no build step</dd></div>
+            <div class="spec-item"><dt>DEFAULT_SEED</dt><dd>116722</dd></div>
+            <div class="spec-item"><dt>LICENCE</dt><dd>MIT</dd></div>
+          </dl>
+        </div>
+        <a class="ascii-media ascii-media--tall" href="../../assets/open-simulation-bench.jpg" data-depth=".075">
+          <img class="ascii-source" src="../../assets/open-simulation-bench.jpg" alt="The virtual starch-film experiment showing controls, instruments and a drying curve." width="1128" height="722">
+          <canvas class="ascii-canvas" aria-hidden="true"></canvas>
+          <span class="ascii-media-badge">[FIG.01 // STARCH_CASTING]</span>
+          <div class="ascii-media-bar"><span>Starch-film casting, mid-run</span><span>FULL_SIZE ↗</span></div>
+        </a>
+      </div>
+    </section>
 
-  <!-- Exclusive Effect #3: Object Click Momentum -->
-  <figure class="p-fig" data-reveal>
-    <a class="p-fig-frame" href="../../assets/open-simulation-bench.jpg" data-cursor="knock & click" data-sheet-momentum>
-      <img src="../../assets/open-simulation-bench.jpg" alt="The virtual starch-film experiment showing controls, instruments and a drying curve." width="1128" height="722">
-      <canvas class="p-fig-canvas" aria-hidden="true"></canvas>
-    </a>
-    <figcaption class="mono"><span>fig. 1</span>Starch-film casting, mid-run — knock the lab stage blocks with your cursor or click to impulse and recolor them.</figcaption>
-  </figure>
+    <section class="scene scene--wide" id="does" data-nav="does" data-label="02:EXPERIMENTS" aria-labelledby="does-title">
+      <div class="copy" data-depth="-.035">
+        <p class="scene-tag">[§1 // BENCH] <span>WHAT_YOU_CAN_DO</span></p>
+        <h2 id="does-title" class="section-title" data-ascii="What you can do">What you can do</h2>
+        <div class="story-list">
+          <article><span class="story-index">[01]</span><h3>Pick an experiment</h3><p>Starch-film casting, a bioplastic made from starch, or a cup of tea cooling down.</p></article>
+          <article><span class="story-index">[02]</span><h3>Run it</h3><p>The instruments read with noise and losses, the way a real bench does.</p></article>
+          <article><span class="story-index">[03]</span><h3>Compare</h3><p>Put what the model predicts next to what the instruments say.</p></article>
+          <article><span class="story-index">[04]</span><h3>Repeat it</h3><p>Same seed, same result. Seed 116722 always gives the same film.</p></article>
+          <article><span class="story-index">[05]</span><h3>Add your own</h3><p>A new experiment is one more object in the EXPERIMENTS block.</p></article>
+          <article><span class="story-index">[06]</span><h3>See the prototype</h3><p>A 3D model of the starch film, with its Blender source in the repo.</p></article>
+        </div>
+      </div>
+    </section>
 
-  <section aria-labelledby="does-title">
-    <header class="sec-head" data-reveal><p class="sec-no mono">§1</p><h2 id="does-title">What you can do</h2></header>
-    <ol class="does"><li data-reveal><span class="mono">01</span><h3>Pick an experiment</h3><p>Starch-film casting, a bioplastic made from starch, or a cup of tea cooling down.</p></li><li data-reveal><span class="mono">02</span><h3>Run it</h3><p>The instruments read with noise and losses, the way a real bench does.</p></li><li data-reveal><span class="mono">03</span><h3>Compare</h3><p>Put what the model predicts next to what the instruments say.</p></li><li data-reveal><span class="mono">04</span><h3>Repeat it</h3><p>Same seed, same result. Seed 116722 always gives the same film.</p></li><li data-reveal><span class="mono">05</span><h3>Add your own</h3><p>A new experiment is one more object in the EXPERIMENTS block.</p></li><li data-reveal><span class="mono">06</span><h3>See the prototype</h3><p>A 3D model of the starch film, with its Blender source in the repo.</p></li></ol>
-  </section>
+    <section class="scene scene--compact" id="run" data-nav="run" data-label="03:RUN_ORDER" aria-labelledby="how-title">
+      <div class="copy" data-depth="-.035">
+        <p class="scene-tag">[§2 // PROTOCOL] <span>A_RUN_IN_ORDER</span></p>
+        <h2 id="how-title" class="section-title" data-ascii="A run, in order">A run, in order</h2>
+        <p class="lead-copy">The starch-film run follows the steps you’d take at a real bench.</p>
+        <ol class="step-list">
+          <li><span>[01]</span><p>Weigh</p></li>
+          <li><span>[02]</span><p>Heat</p></li>
+          <li><span>[03]</span><p>Cast</p></li>
+          <li><span>[04]</span><p>Dry</p></li>
+          <li><span>[05]</span><p>Measure</p></li>
+        </ol>
+      </div>
+    </section>
 
-  <section aria-labelledby="how-title">
-    <header class="sec-head" data-reveal><p class="sec-no mono">§2</p><h2 id="how-title">A run, in order</h2></header>
-    <p class="how-note" data-reveal>The starch-film run follows the steps you&#x27;d take at a real bench.</p>
-    <ol class="how"><li data-reveal><span class="mono">1</span><p>Weigh</p></li><li data-reveal><span class="mono">2</span><p>Heat</p></li><li data-reveal><span class="mono">3</span><p>Cast</p></li><li data-reveal><span class="mono">4</span><p>Dry</p></li><li data-reveal><span class="mono">5</span><p>Measure</p></li></ol>
-  </section>
+    <section class="scene scene--compact" id="next" data-nav="next" data-label="04:NEXT" aria-labelledby="next-title">
+      <div class="copy" data-depth="-.035">
+        <p class="scene-tag">[EOF // LOOP_TO_01] <span>0x01</span></p>
+        <h2 id="next-title" class="display-title" data-ascii="DDUC Campus 3D">DDUC Campus 3D</h2>
+        <p class="lead-copy">My college, with the roofs off. Orbit, explode floors, or walk at street level.</p>
+        <div class="action-row">
+          <a class="ascii-btn" href="../dduc-campus-3d/">Next: DDUC Campus 3D →</a>
+          <a class="ascii-btn ascii-btn--ghost" href="../../#work">← Back to portfolio</a>
+          <a class="ascii-link" href="#top">← Rewind</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
 
-  <section class="next" aria-label="Next project">
-    <p class="sec-no mono" data-reveal>next →</p>
-    <a class="next-link" href="../dduc-campus-3d/" data-cursor="open" data-reveal><span class="mono">01</span>DDUC Campus 3D</a>
-  </section>
-</main>
-
-<footer class="foot mono">
-  <span>Gokul. D</span>
-  <a href="https://github.com/iamgokuld" data-cursor="github">github ↗</a>
-  <a href="#content" data-cursor="top">back to y = 0 ↑</a>
+<footer class="cam-hud" aria-label="Camera timeline">
+  <div class="hud-scrubber" role="slider" tabindex="0" aria-label="Camera position" aria-valuenow="0" title="Click or drag to pan horizontally">
+    <span class="hud-bar" aria-hidden="true"></span>
+    <span class="hud-pct">0%</span>
+  </div>
+  <div class="hud-coords">
+    <span>X:<strong class="hud-x">0000</strong></span>
+    <span>SCENE:<strong class="hud-scene">01:SIM_BENCH</strong></span>
+  </div>
+  <span class="hud-hint">SCROLL / <kbd>←</kbd> <kbd>→</kbd></span>
 </footer>
 </body>
 </html>

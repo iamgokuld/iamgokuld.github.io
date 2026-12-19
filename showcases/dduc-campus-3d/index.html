@@ -1,95 +1,125 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An anime-styled 3D model of Deen Dayal Upadhyaya College, Dwarka, that you can orbit, explode floor by floor and walk through in the browser.">
-<meta name="theme-color" content="#f2eee4">
-<title>DDUC Campus 3D · Gokul D</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../home.css">
-<script src="../../home.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An anime-styled 3D model of Deen Dayal Upadhyaya College, Dwarka, that you can orbit, explode floor by floor and walk through in the browser.">
+  <meta name="theme-color" content="#f6f8fb">
+  <title>DDUC Campus 3D · Gokul D</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../ascii-mograph.css?v=5">
+  <script type="module" src="../../ascii-mograph.js?v=5"></script>
 </head>
-<body class="sheet">
-<a class="skip" href="#content">Skip to content</a>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
 
-<div class="cursor is-off" aria-hidden="true">
-  <span class="hair hair-x"></span><span class="hair hair-y"></span>
-  <span class="ring"><span class="ring-label"></span></span>
-  <span class="dot"></span>
+<div class="ascii-loader" data-loader-title="DDUC CAMPUS 3D" aria-hidden="true">
+  <canvas></canvas>
+  <button type="button" class="loader-skip">[SKIP_BOOT 0x1B]</button>
 </div>
-<figure class="preview" aria-hidden="true"><img alt="" src="../../assets/dduc-campus-3d.jpg"></figure>
 
-<svg class="curve" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true">
-  <path class="curve-axis" d="M30 0V1000"/>
-  <path class="curve-line" d="M30 0 C 55 60, 55 140, 30 200 S 5 340, 30 400 S 55 540, 30 600 S 5 740, 30 800 S 55 940, 30 1000"/>
-</svg>
-<p class="curve-label mono" aria-hidden="true">f(scroll) = <span class="js-p">0.00</span></p>
+<canvas class="ascii-bg" data-depth=".18" aria-hidden="true"></canvas>
 
-<header class="bar">
-  <a class="mark mono" href="../../" data-cursor="home">gokul.d</a>
-  <p class="readout mono" aria-hidden="true">x <span class="js-x">0000</span> &nbsp;y <span class="js-y">0000</span></p>
-  <nav aria-label="Project">
-    <a href="../../#projects" data-cursor="§1">← All work</a>
-    <a href="../keyprint/" data-cursor="02">Next: KeyPrint</a>
-    <!-- Exclusive Effect #2: 3D Page Flythrough -->
-    <button type="button" class="bar-fly mono" aria-pressed="false" data-cursor="3D">3D flythrough</button>
+<header class="cam-header">
+  <a class="cam-brand" href="../../" aria-label="Back to Gokul D portfolio"><span class="cam-brand-tag">g.0x67</span> ← All work</a>
+  <nav class="cam-nav" aria-label="Project sections">
+    <a href="#top">[01] Overview</a>
+    <a href="#does">[02] Capabilities</a>
+    <a href="#pieces">[03] Pieces</a>
+    <a href="#next">[04] Next</a>
   </nav>
+  <div class="cam-meta">
+    <span class="cam-byte" aria-hidden="true">CHAR:'D' DEC:68 HEX:0x44</span>
+    <a class="cam-cta" href="https://iamgokuld.github.io/dduc-campus-3d/">Open live ↗</a>
+  </div>
 </header>
 
-<main id="content" tabindex="-1">
-  <section class="p-hero" aria-labelledby="p-title">
-    <p class="banner mono">==== gokul.d ==== project 01</p>
-    <h1 id="p-title" class="name p-title" aria-label="DDUC Campus 3D"><span class="name-row" data-morph>DDUC</span><span class="name-row" data-morph>Campus 3D</span></h1>
-    <p class="p-line" data-reveal>My college, with the roofs off. Built for the person who is lost at 9 AM with a lecture in five minutes.</p>
-    <a class="project-link-label mono" href="../../dduc-campus-3d/" data-cursor="open">Open live site <span aria-hidden="true">→</span></a>
-    <dl class="spec mono" data-reveal>
-      <div><dt>built with</dt><dd>Three.js r128</dd></div>
-      <div><dt>runs on</dt><dd>any browser, phone joystick</dd></div>
-      <div><dt>controls</dt><dd>W A S D, double-tap to fly</dd></div>
-    </dl>
-  </section>
+<div class="cam-viewport">
+  <main class="cam-track">
+    <section class="scene scene--wide" id="top" data-nav="top" data-label="01:DDUC_3D" aria-labelledby="p-title">
+      <div class="composition">
+        <div class="copy" data-depth="-.035">
+          <p class="scene-tag">[PROJECT 01] <span>STORY::DDUC_CAMPUS_3D</span></p>
+          <h1 id="p-title" class="display-title" data-ascii="DDUC Campus 3D">DDUC Campus 3D</h1>
+          <p class="ascii-bytes-strip" data-bytes="DDUC CAMPUS 3D" aria-hidden="true"></p>
+          <p class="lead-copy">My college, with the roofs off. Built for the person who is lost at 9 AM with a lecture in five minutes.</p>
+          <div class="action-row">
+            <a class="ascii-btn" href="https://iamgokuld.github.io/dduc-campus-3d/">Open live site ↗</a>
+            <a class="ascii-link" href="https://github.com/iamgokuld/dduc-campus-3d">Source on GitHub</a>
+          </div>
+          <dl class="spec-grid">
+            <div class="spec-item"><dt>BUILT_WITH</dt><dd>Three.js r128</dd></div>
+            <div class="spec-item"><dt>RUNS_ON</dt><dd>Any browser, phone joystick</dd></div>
+            <div class="spec-item"><dt>CONTROLS</dt><dd>W A S D, double-tap to fly</dd></div>
+          </dl>
+        </div>
+        <a class="ascii-media ascii-media--tall" href="../../assets/dduc-campus-3d.jpg" data-depth=".075">
+          <img class="ascii-source" src="../../assets/dduc-campus-3d.jpg" alt="Aerial view of the anime-styled DDUC campus with the academic block, hostels, trees and the loop road." width="1440" height="950">
+          <canvas class="ascii-canvas" aria-hidden="true"></canvas>
+          <span class="ascii-media-badge">[FIG.01 // ORBIT_VIEW]</span>
+          <div class="ascii-media-bar"><span>Campus from above, default orbit view</span><span>FULL_SIZE ↗</span></div>
+        </a>
+      </div>
+    </section>
 
-  <figure class="p-fig" data-reveal>
-    <a href="../../assets/dduc-campus-3d.jpg" data-cursor="full size"><img src="../../assets/dduc-campus-3d.jpg" alt="Aerial view of the anime-styled DDUC campus with the academic block, hostels, trees and the loop road." width="1440" height="950"></a>
-    <figcaption class="mono"><span>fig. 1</span>Campus from above, the default orbit view.</figcaption>
-  </figure>
-
-  <!-- Exclusive Effect #9: Cylinder Carousel toggle -->
-  <section aria-labelledby="does-title">
-    <header class="sec-head" data-reveal>
-      <p class="sec-no mono">§1</p>
-      <div class="sec-head-tools">
-        <h2 id="does-title">What you can do</h2>
-        <div class="sheet-view-group" role="group" aria-label="Feature layout">
-          <button type="button" class="sheet-pill mono js-does-grid" aria-pressed="true">Grid</button>
-          <button type="button" class="sheet-pill mono js-does-cyl" aria-pressed="false">3D Cylinder</button>
+    <section class="scene scene--wide" id="does" data-nav="does" data-label="02:CAPABILITIES" aria-labelledby="does-title">
+      <div class="copy" data-depth="-.035">
+        <p class="scene-tag">[§1 // INTERACTION] <span>WHAT_YOU_CAN_DO</span></p>
+        <h2 id="does-title" class="section-title" data-ascii="What you can do">What you can do</h2>
+        <div class="story-list">
+          <article><span class="story-index">[01]</span><h3>Orbit</h3><p>Spin the whole campus around and zoom in from any side.</p></article>
+          <article><span class="story-index">[02]</span><h3>Explode floors</h3><p>Pull each building apart level by level to see what’s inside. Mostly classrooms.</p></article>
+          <article><span class="story-index">[03]</span><h3>Walk it</h3><p>Drop to a 360° street-level view and walk on W A S D, or use the joystick on a phone.</p></article>
+          <article><span class="story-index">[04]</span><h3>Fly to a building</h3><p>Double-tap any building and the camera flies you there.</p></article>
+          <article><span class="story-index">[05]</span><h3>Add students</h3><p>Put 0 to 40 walking students on the loop road from the Simulation menu.</p></article>
+          <article><span class="story-index">[06]</span><h3>Hostel garden</h3><p>One button takes you to the boys hostel’s sitting place, orange benches and all.</p></article>
         </div>
       </div>
-    </header>
-    <div class="does-stage" data-sheet-cylinder>
-      <ol class="does"><li data-reveal><span class="mono">01</span><h3>Orbit</h3><p>Spin the whole campus around and zoom in from any side.</p></li><li data-reveal><span class="mono">02</span><h3>Explode floors</h3><p>Pull each building apart level by level to see what&#x27;s inside. Mostly classrooms.</p></li><li data-reveal><span class="mono">03</span><h3>Walk it</h3><p>Drop to a 360° street-level view and walk on W A S D, or use the joystick on a phone.</p></li><li data-reveal><span class="mono">04</span><h3>Fly to a building</h3><p>Double-tap any building and the camera flies you there.</p></li><li data-reveal><span class="mono">05</span><h3>Add students</h3><p>Put 0 to 40 walking students on the loop road from the Simulation menu.</p></li><li data-reveal><span class="mono">06</span><h3>Hostel garden</h3><p>One button takes you to the boys hostel&#x27;s sitting place, orange benches and all.</p></li></ol>
-    </div>
-  </section>
+    </section>
 
-  <section aria-labelledby="how-title">
-    <header class="sec-head" data-reveal><p class="sec-no mono">§2</p><h2 id="how-title">The pieces</h2></header>
-    <p class="how-note" data-reveal>The campus is split into numbered pieces, so each one can be found, labelled and exploded on its own.</p>
-    <ol class="how"><li data-reveal><span class="mono">3</span><p>Main academic block</p></li><li data-reveal><span class="mono">4</span><p>Canteen</p></li><li data-reveal><span class="mono">5</span><p>Boys hostel</p></li><li data-reveal><span class="mono">6</span><p>Girls hostel</p></li><li data-reveal><span class="mono">7</span><p>Guard house and ground, with the loop road and trees</p></li></ol>
-  </section>
+    <section class="scene scene--compact" id="pieces" data-nav="pieces" data-label="03:PIECES" aria-labelledby="how-title">
+      <div class="copy" data-depth="-.035">
+        <p class="scene-tag">[§2 // ARCHITECTURE] <span>THE_PIECES</span></p>
+        <h2 id="how-title" class="section-title" data-ascii="The pieces">The pieces</h2>
+        <p class="lead-copy">The campus is split into numbered pieces, so each one can be found, labelled and exploded on its own.</p>
+        <ol class="step-list">
+          <li><span>[03]</span><p>Main academic block</p></li>
+          <li><span>[04]</span><p>Canteen</p></li>
+          <li><span>[05]</span><p>Boys hostel</p></li>
+          <li><span>[06]</span><p>Girls hostel</p></li>
+          <li><span>[07]</span><p>Guard house and ground, with the loop road and trees</p></li>
+        </ol>
+      </div>
+    </section>
 
-  <section class="next" aria-label="Next project">
-    <p class="sec-no mono" data-reveal>next →</p>
-    <a class="next-link" href="../keyprint/" data-cursor="open" data-reveal><span class="mono">02</span>KeyPrint</a>
-  </section>
-</main>
+    <section class="scene scene--compact" id="next" data-nav="next" data-label="04:NEXT" aria-labelledby="next-title">
+      <div class="copy" data-depth="-.035">
+        <p class="scene-tag">[EOF // NEXT_PROJECT] <span>0x02</span></p>
+        <h2 id="next-title" class="display-title" data-ascii="KeyPrint">KeyPrint</h2>
+        <p class="lead-copy">Someone can learn your password. Not your rhythm.</p>
+        <div class="action-row">
+          <a class="ascii-btn" href="../keyprint/">Next: KeyPrint →</a>
+          <a class="ascii-btn ascii-btn--ghost" href="../../#work">← Back to portfolio</a>
+          <a class="ascii-link" href="#top">← Rewind</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
 
-<footer class="foot mono">
-  <span>Gokul. D</span>
-  <a href="https://github.com/iamgokuld" data-cursor="github">github ↗</a>
-  <a href="#content" data-cursor="top">back to y = 0 ↑</a>
+<footer class="cam-hud" aria-label="Camera timeline">
+  <div class="hud-scrubber" role="slider" tabindex="0" aria-label="Camera position" aria-valuenow="0" title="Click or drag to pan horizontally">
+    <span class="hud-bar" aria-hidden="true"></span>
+    <span class="hud-pct">0%</span>
+  </div>
+  <div class="hud-coords">
+    <span>X:<strong class="hud-x">0000</strong></span>
+    <span>SCENE:<strong class="hud-scene">01:DDUC_3D</strong></span>
+  </div>
+  <span class="hud-hint">SCROLL / <kbd>←</kbd> <kbd>→</kbd></span>
 </footer>
 </body>
 </html>
