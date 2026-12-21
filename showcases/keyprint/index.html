@@ -1,123 +1,124 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="KeyPrint learns how you type your password and turns away anyone else who types the same one. Keystroke dynamics in one HTML file.">
-  <meta name="theme-color" content="#f6f8fb">
-  <title>KeyPrint · Gokul D</title>
-  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../../ascii-mograph.css?v=6">
-  <script type="module" src="../../ascii-mograph.js?v=6"></script>
-</head>
-<body>
-<a class="skip-link" href="#top">Skip to content</a>
-
-<div class="ascii-loader" data-loader-title="KEYPRINT" aria-hidden="true">
-  <canvas></canvas>
-  <button type="button" class="loader-skip">[SKIP_BOOT 0x1B]</button>
-</div>
-
-<canvas class="ascii-bg" data-depth=".18" aria-hidden="true"></canvas>
-
-<header class="cam-header">
-  <a class="cam-brand" href="../../" aria-label="Back to Gokul D portfolio"><span class="cam-brand-tag">g.0x67</span> ← All work</a>
-  <nav class="cam-nav" aria-label="Project sections">
-    <a href="#top">[01] Overview</a>
-    <a href="#does">[02] Flow</a>
-    <a href="#decides">[03] Detectors</a>
-    <a href="#next">[04] Next</a>
-  </nav>
-  <div class="cam-meta">
-    <span class="cam-byte" aria-hidden="true">CHAR:'K' DEC:75 HEX:0x4B</span>
-    <a class="cam-cta" href="https://iamgokuld.github.io/keyprint/">Open live ↗</a>
-  </div>
-</header>
-
-<div class="cam-viewport">
-  <main class="cam-track">
-    <section class="scene scene--wide" id="top" data-nav="top" data-label="01:KEYPRINT" aria-labelledby="p-title">
-      <div class="composition">
-        <div class="copy" data-depth="-.035">
-          <p class="scene-tag">[PROJECT 02] <span>STORY::KEYPRINT</span></p>
-          <h1 id="p-title" class="display-title" data-ascii="KeyPrint">KeyPrint</h1>
-          <p class="ascii-bytes-strip" data-bytes="KEYPRINT" aria-hidden="true"></p>
-          <p class="lead-copy">Someone can learn your password. Not your rhythm.</p>
-          <div class="action-row">
-            <a class="ascii-btn" href="https://iamgokuld.github.io/keyprint/">Open live site ↗</a>
-            <a class="ascii-link" href="https://github.com/iamgokuld/keyprint">Source on GitHub</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>KeyPrint · Gokul D.</title>
+    <meta
+      name="description"
+      content="A browser experiment comparing keystroke timings with three statistical detectors."
+    />
+    <meta property="og:title" content="KeyPrint · Gokul D." />
+    <meta
+      property="og:description"
+      content="A browser experiment comparing keystroke timings with three statistical detectors."
+    />
+    <meta property="og:image" content="https://iamgokuld.github.io/assets/keyprint.jpg" />
+    <link rel="canonical" href="https://iamgokuld.github.io/showcases/keyprint/" />
+    <link rel="icon" href="../../favicon.svg" />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body class="case" id="top">
+    <a class="skip" href="#overview">Skip to content</a>
+    <header><a class="brand" href="../../">Gokul D.</a><a href="../../#work">← All work</a></header>
+    <main id="overview">
+      <section class="hero">
+        <div>
+          <h1>KeyPrint</h1>
+          <p>
+            What if two people type the same password? I wanted to see how much their timing alone could
+            tell me.
+          </p>
+          <div class="actions">
+            <a href="https://iamgokuld.github.io/keyprint/">Open KeyPrint ↗</a
+            ><a href="https://github.com/iamgokuld/keyprint">Private source (access required) ↗</a>
           </div>
-          <dl class="spec-grid">
-            <div class="spec-item"><dt>METHOD</dt><dd>Keystroke dynamics</dd></div>
-            <div class="spec-item"><dt>DECIDES_BY</dt><dd>2 of 3 detectors</dd></div>
-            <div class="spec-item"><dt>STORES</dt><dd>Salted PBKDF2-SHA-256, in browser</dd></div>
-          </dl>
         </div>
-        <a class="ascii-media ascii-media--tall" href="../../assets/keyprint.jpg" data-depth=".075">
-          <img class="ascii-source" src="../../assets/keyprint.jpg" alt="KeyPrint walkthrough screen explaining what it measures while you type." width="1440" height="950">
-          <canvas class="ascii-canvas" aria-hidden="true"></canvas>
-          <span class="ascii-media-badge">[FIG.01 // WALKTHROUGH]</span>
-          <div class="ascii-media-bar"><span>The walkthrough, before enrolment</span><span>FULL_SIZE ↗</span></div>
-        </a>
-      </div>
-    </section>
-
-    <section class="scene scene--wide" id="does" data-nav="does" data-label="02:FLOW" aria-labelledby="does-title">
-      <div class="copy" data-depth="-.035">
-        <p class="scene-tag">[§1 // INTERACTION] <span>WHAT_YOU_CAN_DO</span></p>
-        <h2 id="does-title" class="section-title" data-ascii="What you can do">What you can do</h2>
-        <div class="story-list">
-          <article><span class="story-index">[01]</span><h3>Set a password</h3><p>At least 8 characters, a capital, a number and a symbol. The rules tick off as you type.</p></article>
-          <article><span class="story-index">[02]</span><h3>Enrol</h3><p>Type it ten times. Wrong passwords don’t count. KeyPrint learns your hold and flight times.</p></article>
-          <article><span class="story-index">[03]</span><h3>Verify</h3><p>Type it once more and three detectors vote. Hand the keyboard to a friend and watch it say no.</p></article>
-          <article><span class="story-index">[04]</span><h3>Fall back</h3><p>“Is it really you?” opens your own security question, then lets you retrain.</p></article>
-          <article><span class="story-index">[05]</span><h3>Phone mode</h3><p>An on-screen keyboard records where your thumb lands, not just when.</p></article>
-          <article><span class="story-index">[06]</span><h3>Read the maths</h3><p>The Detectors tab works each detector through with real numbers from the real code.</p></article>
+        <a class="preview" href="../../assets/keyprint.jpg"
+          ><img
+            src="../../assets/keyprint.jpg"
+            width="1440"
+            height="950"
+            alt="KeyPrint walkthrough screen explaining what it measures while you type."
+        /></a>
+      </section>
+      <dl class="spec-grid">
+        <div class="spec-item">
+          <dt>Method</dt>
+          <dd>Keystroke dynamics</dd>
         </div>
-      </div>
-    </section>
-
-    <section class="scene scene--compact" id="decides" data-nav="decides" data-label="03:DETECTORS" aria-labelledby="how-title">
-      <div class="copy" data-depth="-.035">
-        <p class="scene-tag">[§2 // SCORING] <span>HOW_IT_DECIDES</span></p>
-        <h2 id="how-title" class="section-title" data-ascii="How it decides">How it decides</h2>
-        <p class="lead-copy">Each detector scores the new attempt against your ten enrolment tries. Two passes out of three let you in.</p>
-        <ol class="step-list">
-          <li><span>[i.]</span><p>Scaled Manhattan: compares the timing gaps, scaled to the spread you usually show.</p></li>
-          <li><span>[ii.]</span><p>Mahalanobis: how far the attempt sits from your usual pattern, given how the timings move together.</p></li>
-          <li><span>[iii.]</span><p>Nearest neighbour: does this attempt look like one of your own past tries?</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="scene scene--compact" id="next" data-nav="next" data-label="04:NEXT" aria-labelledby="next-title">
-      <div class="copy" data-depth="-.035">
-        <p class="scene-tag">[EOF // NEXT_PROJECT] <span>0x03</span></p>
-        <h2 id="next-title" class="display-title" data-ascii="Open Simulation Bench">Open Simulation Bench</h2>
-        <p class="lead-copy">A lab where every result can be run again.</p>
-        <div class="action-row">
-          <a class="ascii-btn" href="../open-simulation-bench/">Next: Open Simulation Bench →</a>
-          <a class="ascii-btn ascii-btn--ghost" href="../../#work">← Back to portfolio</a>
-          <a class="ascii-link" href="#top">← Rewind</a>
+        <div class="spec-item">
+          <dt>Decides by</dt>
+          <dd>2 of 3 detectors</dd>
         </div>
-      </div>
-    </section>
-  </main>
-</div>
-
-<footer class="cam-hud" aria-label="Camera timeline">
-  <div class="hud-scrubber" role="slider" tabindex="0" aria-label="Camera position" aria-valuenow="0" title="Click or drag to pan horizontally">
-    <span class="hud-bar" aria-hidden="true"></span>
-    <span class="hud-pct">0%</span>
-  </div>
-  <div class="hud-coords">
-    <span>X:<strong class="hud-x">0000</strong></span>
-    <span>SCENE:<strong class="hud-scene">01:KEYPRINT</strong></span>
-  </div>
-  <span class="hud-hint">SCROLL / <kbd>←</kbd> <kbd>→</kbd></span>
-</footer>
-</body>
+        <div class="spec-item">
+          <dt>Stores</dt>
+          <dd>Salted PBKDF2-SHA-256, in browser</dd>
+        </div>
+      </dl>
+      <section id="does" class="split">
+        <h2>What you can do</h2>
+        <div class="steps">
+          <article>
+            <h3>Set a password</h3>
+            <p>
+              Use a new test password with at least 8 characters, a capital, a number and a symbol. The
+              rules tick off as you type.
+            </p>
+          </article>
+          <article>
+            <h3>Enrol</h3>
+            <p>
+              Type it ten times. Wrong passwords don’t count. KeyPrint learns your hold and flight times.
+            </p>
+          </article>
+          <article>
+            <h3>Verify</h3>
+            <p>
+              Type it once more and three detectors vote. Compare the scores with a friend typing the
+              same test password.
+            </p>
+          </article>
+          <article>
+            <h3>Fall back</h3>
+            <p>“Is it really you?” opens your own security question, then lets you retrain.</p>
+          </article>
+          <article>
+            <h3>Phone mode</h3>
+            <p>An on-screen keyboard records where your thumb lands, not just when.</p>
+          </article>
+          <article>
+            <h3>Read the maths</h3>
+            <p>The Detectors tab works each detector through with real numbers from the real code.</p>
+          </article>
+        </div>
+      </section>
+      <section id="decides" class="split">
+        <h2>How it decides</h2>
+        <div>
+          <p class="lead-copy">
+            Each detector scores the new attempt against your ten enrolment tries. Two passes out of
+            three let you in.
+          </p>
+          <ol class="step-list">
+            <li>
+              <p>Scaled Manhattan compares the timing gaps, scaled to the spread you usually show.</p>
+            </li>
+            <li>
+              <p>
+                Mahalanobis measures how far the attempt sits from your usual pattern, given how the
+                timings move together.
+              </p>
+            </li>
+            <li>
+              <p>Nearest neighbour checks whether the attempt resembles one of your past tries.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer id="next">
+      <a href="#top">Back to top ↑</a><a href="../../#campus">Next project · DDUC Campus 3D →</a>
+    </footer>
+  </body>
 </html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iamgokuld.github.io/sitemap.xml

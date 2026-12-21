@@ -1,97 +1,90 @@
+// Only paired physical key events contribute measurements. Never store typed text.
 const field = document.querySelector("#rhythm-input");
 const reset = document.querySelector("#rhythm-reset");
-const plot = document.querySelector(".scope-plot");
-const meanHold = document.querySelector("#mean-hold");
-const meanGap = document.querySelector("#mean-gap");
-const keyCount = document.querySelector("#key-count");
+const plot = document.querySelector(".plot");
+const hold = document.querySelector("#mean-hold");
+const gap = document.querySelector("#mean-gap");
+const count = document.querySelector("#key-count");
+const note = document.querySelector("#note");
+const instructions = note.textContent;
 const down = new Map();
-const sampleScale = 260;
-const maxGap = 1500;
-const chartLimit = 60;
+let release = null;
+let keys = 0,
+  holds = 0,
+  gaps = 0,
+  gapCount = 0;
 
-let lastEntry = null;
-let count = 0;
-let holds = 0;
-let gaps = 0;
-let holdTotal = 0;
-let gapTotal = 0;
-
-function chartHeight(duration) {
-  return duration === null ? "0%" : `${Math.min(100, duration / sampleScale * 100)}%`;
+function interrupt() {
+  release = null;
+  down.clear();
 }
 
-function addSample(hold, gap) {
-  count++;
-  if (hold !== null) {
-    holds++;
-    holdTotal += hold;
-  }
-  if (gap !== null) {
-    gaps++;
-    gapTotal += gap;
-  }
-
-  const sample = document.createElement("span");
-  sample.className = "sample";
-  const holdBar = document.createElement("span");
-  holdBar.className = "sample-hold";
-  holdBar.style.height = chartHeight(hold);
-  const gapBar = document.createElement("span");
-  gapBar.className = "sample-gap";
-  gapBar.style.height = chartHeight(gap);
-  sample.append(holdBar, gapBar);
-  plot.append(sample);
-  if (plot.childElementCount > chartLimit) plot.firstElementChild.remove();
-
-  meanHold.textContent = holds ? `${Math.round(holdTotal / holds)} ms` : "—";
-  meanGap.textContent = gaps ? `${Math.round(gapTotal / gaps)} ms` : "—";
-  keyCount.textContent = String(count);
-  reset.disabled = false;
-}
-
-function gapAt(time) {
-  if (lastEntry === null || time - lastEntry >= maxGap) return null;
-  return Math.max(0, time - lastEntry);
+function unavailable() {
+  interrupt();
+  note.textContent =
+    "This input didn’t report individual key timings. Only measured keystrokes are shown. Try a physical keyboard.";
 }
 
 field.addEventListener("keydown", (event) => {
-  if (event.repeat || event.isComposing || event.key.length !== 1 || event.ctrlKey || event.metaKey) return;
-  down.set(event.code, { time: event.timeStamp, gap: gapAt(event.timeStamp) });
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.isComposing || event.keyCode === 229 || !event.code || event.code === "Unidentified") {
+    unavailable();
+    return;
+  }
+  if (event.key.length !== 1) return;
+  const interval = release === null || down.size ? null : event.timeStamp - release;
+  down.set(event.code, {
+    start: event.timeStamp,
+    interval: interval > 0 && interval < 1500 ? interval : null,
+  });
 });
 
 field.addEventListener("keyup", (event) => {
-  const start = down.get(event.code);
-  if (!start) return;
+  const press = down.get(event.code);
+  if (!press) return;
   down.delete(event.code);
-  lastEntry = event.timeStamp;
-  addSample(event.timeStamp - start.time, start.gap);
+  const duration = event.timeStamp - press.start;
+  if (duration <= 0 || event.isComposing) return unavailable();
+  release = event.timeStamp;
+  keys++;
+  holds += duration;
+  if (press.interval !== null) {
+    gaps += press.interval;
+    gapCount++;
+  }
+  if (note.textContent !== instructions) note.textContent = instructions;
+  count.textContent = keys;
+  hold.textContent = Math.round(holds / keys) + " ms";
+  gap.textContent = gapCount ? Math.round(gaps / gapCount) + " ms" : "—";
+  reset.disabled = false;
+
+  const sample = document.createElement("span");
+  sample.className = "sample";
+  for (const value of [duration, press.interval]) {
+    const bar = document.createElement("i");
+    bar.style.height = Math.min(100, value / 5) + "%";
+    sample.append(bar);
+  }
+  plot.append(sample);
+  if (plot.childElementCount > 20) plot.firstElementChild.remove();
 });
 
 field.addEventListener("input", (event) => {
-  reset.disabled = field.value.length === 0 && count === 0;
-  // On-screen keyboards can insert text without sending measurable key events.
-  if (down.size || event.isComposing || event.inputType !== "insertText") return;
-  const gap = gapAt(event.timeStamp);
-  lastEntry = event.timeStamp;
-  addSample(null, gap);
+  reset.disabled = !field.value && !keys;
+  if (event.inputType?.startsWith("delete")) interrupt();
+  else if (event.isComposing || !down.size || event.inputType !== "insertText") unavailable();
 });
-
-field.addEventListener("blur", () => {
-  down.clear();
-  lastEntry = null;
-});
-
-reset.addEventListener("click", () => {
+field.addEventListener("blur", interrupt);
+window.addEventListener("blur", interrupt);
+reset.onclick = () => {
+  interrupt();
   field.value = "";
-  down.clear();
-  lastEntry = null;
-  count = holds = gaps = holdTotal = gapTotal = 0;
+  keys = holds = gaps = gapCount = 0;
   plot.replaceChildren();
-  meanHold.textContent = meanGap.textContent = "—";
-  keyCount.textContent = "0";
+  hold.textContent = gap.textContent = "—";
+  count.textContent = "0";
+  if (note.textContent !== instructions) note.textContent = instructions;
   reset.disabled = true;
   field.focus();
-});
-
-document.querySelector(".demo-controls").hidden = false;
-document.querySelector(".scope").hidden = false;
+};
+document.querySelector(".instrument").hidden = false;
